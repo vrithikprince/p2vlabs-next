@@ -1,0 +1,242 @@
+[
+  [
+    "white-label-seo-delivery",
+    "What a white-label SEO partner should hand over every week",
+    "seo",
+    "Ask for a delivery record you can use in a client update, with decisions, evidence and next steps in one place.",
+    [
+      [
+        "Agree on who owns the client relationship",
+        "Before work starts, decide who attends calls, who can contact the client, and whose branding goes on documents. Give the partner access to the smallest set of accounts needed. One person on each team should own decisions and consolidate feedback. Write down who can approve publishing and who can roll back a change."
+      ],
+      [
+        "Make the weekly update usable",
+        "Ask for a short log with the affected URLs, the work shipped, evidence that it is live, dependencies, and the next decision. Separate changes the partner can make from recommendations that require your developer. Add a due date and an owner to every open decision. A URL list with a five-minute walkthrough is often easier for an account lead to use than a slide deck."
+      ],
+      [
+        "Test the handoff on one workstream",
+        "Start with a paid sprint on three commercial pages. Request the brief, tracked edits, a before-and-after record, and a publishing checklist. In the review, hand those materials to someone who missed the kickoff. If they can explain the changes, find the source files and identify what is still blocked, the handoff passed."
+      ],
+      [
+        "Decide what stays white label",
+        "Specify visibility on shared drives, customer calls, analytics access and portfolio use. If your end customer wants to meet the delivery team, agree beforehand how introductions and follow-up will work. Keep these rules in the project brief so a new account manager can apply them without relying on a previous conversation."
+      ]
+    ]
+  ],
+  [
+    "paid-seo-pilot-agency-partner",
+    "How to scope a paid SEO pilot with an agency partner",
+    "seo",
+    "Use a small paid project to test delivery, access and approvals before committing to a retainer.",
+    [
+      [
+        "Choose a problem with a finish line",
+        "Pick one service, audience and website. On a small B2B site, a good pilot might start with three commercial pages that already receive relevant impressions. Agree whether the partner will draft recommendations, stage changes or publish after approval. A launch depends on access and a named approver, so confirm both at kickoff."
+      ],
+      [
+        "Set a short list of deliverables",
+        "Ask for a baseline snapshot, three page briefs, one ready-to-publish rewrite and a 30-day action plan. Specify where the files live and whether the rewrite includes title, description, internal links and suggested CTA. Limit the pilot to one consolidated revision round so both teams learn how they handle feedback within a predictable cost."
+      ],
+      [
+        "Review the work against the brief",
+        "Check the rewrite for factual accuracy, fit with buyer intent and usefulness to the reader. Confirm that the baseline records the time window, URLs and conversion definition. Use the closeout call to review decisions the agency made, dependencies it surfaced and the work your own team will need to run."
+      ],
+      [
+        "Make the next decision explicit",
+        "Pick a review date at kickoff. At closeout, decide whether to expand the scope, approve a second sprint to resolve a specific dependency, or finish with the handover. Use evidence from the work and the quality of communication to make that decision. Organic impact needs a separate observation window after changes go live."
+      ]
+    ]
+  ],
+  [
+    "proof-before-pitch-agency-shortlist",
+    "What to ask for when shortlisting an SEO agency",
+    "seo",
+    "A worked sample, a clear role breakdown and a measurement plan give buyers better evidence for comparing agencies.",
+    [
+      [
+        "Ask for a comparable sample",
+        "Share the problem you want solved and request one sample with a similar constraint. A prior engagement might have involved a small site, a strict approval process or limited developer capacity. Ask which parts the agency owned and what the client or another partner delivered. An anonymized sample can work when the agency explains what it removed."
+      ],
+      [
+        "Separate the output from the result",
+        "Review a brief, annotation or report alongside the outcome. Ask for the baseline, time range, traffic segment and definition of a lead. A redesign, promotion or change in ad spend can affect the same numbers. Give higher weight to agencies that can show the sequence of changes and explain what remains uncertain."
+      ],
+      [
+        "Work through the same scenario",
+        "Give each finalist a hypothetical brief with three competing priorities and only one developer day. Ask them to choose what to ship first and name the dependency that would change their decision. Keep the exercise short and apply the same criteria to everyone. Commission a paid pilot when you need company-specific recommendations."
+      ],
+      [
+        "Confirm who will do the work",
+        "Identify the delivery lead, reviewer and account owner. Ask who covers absences, how the team checks specialist claims and what access it needs. Before you sign, request a sample weekly update and a handover example. You can use both as requirements in the statement of work."
+      ]
+    ]
+  ],
+  [
+    "aeo-scope-for-b2b-buyers",
+    "What should an AEO proposal include for a B2B website?",
+    "ai-search-visibility",
+    "Evaluate an answer engine optimization proposal by the pages, buyer questions and evidence it commits to.",
+    [
+      [
+        "Start with questions that can influence a decision",
+        "Interview sales and customer success to identify recurring questions. For a team selling industrial monitoring software, these might concern deployment, data retention, integrations and support. Map each question to an existing page or an owner who can verify the answer. Prioritize questions tied to active deals or recurring qualification problems."
+      ],
+      [
+        "Set the technical and editorial scope",
+        "Request a URL inventory, indexability review and a prioritized set of edits. For each proposed page, specify the question, the direct answer, the supporting evidence and the next step for the buyer. Have a technical subject-matter expert approve the details. Google’s guidance describes standard SEO practices as applicable to its AI search features."
+      ],
+      [
+        "Measure work and observations independently",
+        "Use a delivery log for edits shipped and a baseline for relevant search impressions, landing-page traffic and enquiries. If the team also checks AI answers, record the prompt, date, region and surface. A single citation is a point-in-time observation. For Google, use Search Console’s available reporting and avoid promising a separate AEO attribution figure."
+      ],
+      [
+        "Give buyers an acceptance checklist",
+        "Approve a page when its answers match the source material, cited examples are substantiated, and links and conversion events work. Ask the agency to explain any pages that were deferred. That leaves the team with a reusable process for future releases and a clear separation between work delivered and visibility observed."
+      ]
+    ]
+  ],
+  [
+    "customer-interviews-to-commercial-pages",
+    "Turn one expert interview into better B2B service pages",
+    "seo",
+    "A focused interview can uncover the details prospects need before they ask for a quote or book a call.",
+    [
+      [
+        "Brief the expert on the buying decision",
+        "Choose a real question such as whether a service works with a customer’s existing equipment. Ask the expert to bring approved technical documentation, an anonymized example and the two objections they hear most. Keep the interview focused on one service so you can follow up on specifics."
+      ],
+      [
+        "Go past the polished answer",
+        "Ask what a prospect has to provide, what makes a project a poor fit, and which decisions affect cost or lead time. When the expert says ‘it depends,’ ask what it depends on and who can verify the limits. Record claims with their source and date, and flag anything that needs permission before publication."
+      ],
+      [
+        "Assign each detail to the right page",
+        "The service page should cover scope and prerequisites. A comparison page can explain trade-offs against a familiar alternative. A handoff checklist can explain what the buyer needs to send. Link pages at the moment the reader needs that detail and use examples that match the page’s commercial purpose."
+      ],
+      [
+        "Build a fast approval loop",
+        "Share a draft with a short list of claims that require review. Ask the technical owner to approve facts and the sales owner to check the next step. Consolidate comments before the writer edits. Carry approved terminology and source links into a shared reference sheet for the next page."
+      ]
+    ]
+  ],
+  [
+    "organic-lead-report-for-agency-clients",
+    "How an agency should report on organic leads",
+    "seo",
+    "A useful report connects what changed on the site to relevant sessions, enquiries and the decisions those signals support.",
+    [
+      [
+        "Define the lead with sales",
+        "Agree which events count as enquiries and which records sales considers qualified. Keep form submits, calls, spam and existing customer requests separate where your systems support it. Confirm the source field and whether your CRM records original source or the channel attached to the last visit."
+      ],
+      [
+        "Record the baseline before changes",
+        "Capture top landing pages, relevant non-branded queries and enquiry volume for a fixed period. Compare with a prior period that reflects seasonality when you have enough history. Write down major campaign activity, outages or tracking changes. Keep a copy of the filters so the next report can reproduce the same views."
+      ],
+      [
+        "Use the report to make a decision",
+        "Group changes by commercial page or service and note their go-live dates. If impressions rise with little change in clicks, review search results and the intent behind the queries. If traffic improves but enquiries do not, test the conversion flow and ask sales whether incoming contacts fit the offer."
+      ],
+      [
+        "Close the loop every month",
+        "End with the next decision, its owner and the evidence you need to revisit it. When volumes are low, report the actual counts and include qualitative feedback from sales. Note where customer journeys cross devices or channels. Consistency makes it easier to spot which claims deserve a closer look."
+      ]
+    ]
+  ],
+  [
+    "website-relaunch-seo-handoff",
+    "The SEO handoff to agree before a website relaunch",
+    "website-development",
+    "Assign ownership for URL mapping, staging checks and post-launch monitoring before the new site goes live.",
+    [
+      [
+        "Build the URL map before content freeze",
+        "Export current URLs from the CMS, sitemap and analytics. Mark which pages will stay, move, merge or retire. Use page purpose and search demand to decide which replacements are relevant. Have the account lead and developer approve the map together, especially for pages that bring in enquiries."
+      ],
+      [
+        "Give staging a named reviewer",
+        "Check templates, internal links, canonical tags, important metadata, forms and analytics events on staging. Verify that staging protections will not carry over to production. Agree how last-minute fixes will be recorded and who has authority to delay launch. Keep the acceptance list short enough that someone will actually complete it."
+      ],
+      [
+        "Run a production check while the team is available",
+        "Test representative redirects from the old site, check sitemaps, and submit an enquiry through each critical route. Verify the destination records the test as expected. Capture screenshots or status checks for the release log, including the name of the person responsible for each problem still open."
+      ],
+      [
+        "Plan the handoff after launch",
+        "Agree who monitors indexing, important URLs and enquiry tracking in the first few days. Keep a route for urgent faults and a date for the first review with the client. Hand over the URL map, access inventory and open items so the site owner can continue the checks after the launch team moves on."
+      ]
+    ]
+  ],
+  [
+    "remote-video-post-production-workflow",
+    "How to hand off video editing to a remote production partner",
+    "video-production",
+    "A well-scoped handoff gives an editor enough context to build a useful first cut and makes approvals easier.",
+    [
+      [
+        "Send a brief with the footage",
+        "State the audience, placement, objective and required versions. A founder interview intended for LinkedIn may need a different opening from a clip for a sales page. Include key moments with timestamps, brand assets, pronunciation notes and a record of what footage, music and fonts are cleared for use."
+      ],
+      [
+        "Approve the story before polishing",
+        "Agree whether the first review is a cut, a script or a paper edit. Review structure and messaging before reviewing color, captions or motion. Put comments in one place with timestamps and name one approver who can resolve contradictory notes. Include timing for feedback so the editor can reserve capacity."
+      ],
+      [
+        "Specify what comes back",
+        "List ratios, durations, caption formats, filenames and any editable files. Format variants often need reframing and rearranged graphics, so specify them before the quote. Check that the statement of work covers music and stock licenses, where source footage will be retained and when the partner may remove archived assets."
+      ],
+      [
+        "Start with one repeatable asset",
+        "A practical pilot is one approved interview delivered as one main edit and three short clips from supplied footage. Review subtitle accuracy, audio consistency and whether each clip makes sense on its own. If the process works, reuse the brief template and approval milestones for the next batch."
+      ]
+    ]
+  ],
+  [
+    "agency-onboarding-access-and-approvals",
+    "An agency onboarding checklist for the first five working days",
+    "seo",
+    "Agree on access, baselines and approval owners early so the first week produces something the client can review.",
+    [
+      [
+        "Day one: decide who can say yes",
+        "Confirm the sponsor, daily contact, technical reviewer and publishing approver. List who owns each channel or website account. Put the brief, decision log and meeting notes somewhere both teams can access, and agree which decisions require written approval."
+      ],
+      [
+        "Days two and three: verify access and capture the baseline",
+        "Ask for named roles in the CMS, analytics and Search Console based on the agreed scope. Confirm you can open the right properties, export the required reports and see the relevant pages. Record baseline figures and outstanding dependencies while the client team is available to correct any assumptions."
+      ],
+      [
+        "Days four and five: show the first deliverable",
+        "Share a ranked list of changes with evidence, likely effort and an owner. Bring one small example such as a revised service-page introduction tied to a known sales question. Use the review to confirm how the client prefers to give feedback and what needs specialist approval."
+      ],
+      [
+        "Record the decisions for week two",
+        "Close onboarding by writing down the first workstream, delivery date and any items blocked by access or approval. Name the owner for each block and explain how the timeline changes if access is late. When the engagement ends, use the same access inventory to revoke roles and hand back files."
+      ]
+    ]
+  ],
+  [
+    "white-label-vs-direct-agency-delivery",
+    "White-label or direct delivery: which agency model fits your team?",
+    "seo",
+    "Choose a delivery model based on who owns strategy, who speaks to the customer and how approvals will work.",
+    [
+      [
+        "Use white-label delivery when the account team owns strategy",
+        "White-label delivery fits an agency that wants production capacity while keeping its own account lead responsible for the relationship and priorities. The delivery partner can work from internal briefs and supply client-ready notes. Agree the tone, templates and approval limits before any work reaches the customer."
+      ],
+      [
+        "Use direct delivery when the buyer needs specialist access",
+        "A founder or marketing lead may prefer to speak directly with the specialist who will review the site or interview the subject-matter expert. That can simplify technical decisions. Set a clear agenda for the calls and make sure there is one commercial owner for decisions about cost and schedule."
+      ],
+      [
+        "Use a hybrid when the work crosses teams",
+        "An agency might own reporting and executive updates while the specialist joins technical workshops. Agree who invites participants, captures decisions and sends the customer summary. Give project-specific roles in shared accounts and use the kickoff to confirm the limits of publishing authority."
+      ],
+      [
+        "Choose the model for the pilot",
+        "Write down who briefs, who approves, who publishes and who answers customer questions. Run the same list through the pilot and adjust it at closeout. If two people think they can make the same decision, assign an owner before expanding the work."
+      ]
+    ]
+  ]
+]
