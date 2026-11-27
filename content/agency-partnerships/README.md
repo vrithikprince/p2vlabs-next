@@ -1,6 +1,6 @@
 # P2V Journal | Agency Partnerships
 
-Ten public-facing articles about choosing, briefing, and working with an SEO and content partner. Nine guides share a series cover; the remote video guide has its own cover. Both are generated editorial illustrations.
+Ten public-facing articles about choosing, briefing, and working with an SEO and content partner. Each guide has its own generated editorial illustration. Cover filenames match the article slugs.
 
 From this repository, validate everything locally:
 
@@ -8,7 +8,7 @@ From this repository, validate everything locally:
 node scripts/publish-agency-partnerships.mjs
 ```
 
-Deploy the two covers in `public/editorial/agency-partnerships/` through the existing production deployment. Once both image URLs are live, publish the CMS batch using its configured environment:
+Deploy the ten covers in `public/editorial/agency-partnerships/` through the existing production deployment. Once all ten image URLs are live, publish the CMS batch using its configured environment:
 
 ```powershell
 node --env-file=.env.local scripts/publish-agency-partnerships.mjs --publish

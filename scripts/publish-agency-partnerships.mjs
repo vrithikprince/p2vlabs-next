@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises'
+import { createHash } from 'node:crypto'
 import { createClient } from '@supabase/supabase-js'
 import { SERVICES } from '../lib/services.mjs'
 
@@ -7,6 +8,18 @@ const assetRoot = '/editorial/agency-partnerships'
 const articles = JSON.parse(await fs.readFile(new URL('../content/agency-partnerships/articles.json', import.meta.url), 'utf8'))
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')
 const now = new Date().toISOString()
+const coverDescriptions = {
+  "white-label-seo-delivery": "Two people reviewing printed layouts at a shared studio table",
+  "paid-seo-pilot-agency-partner": "Printed webpage layouts and a stopwatch on a worktable",
+  "proof-before-pitch-agency-shortlist": "A magnifying glass over a portfolio of printed layouts",
+  "aeo-scope-for-b2b-buyers": "Question cards arranged beside a laptop",
+  "customer-interviews-to-commercial-pages": "A tabletop microphone and interview notes beside a printed page",
+  "organic-lead-report-for-agency-clients": "A hand examining a chart clipped to a board",
+  "website-relaunch-seo-handoff": "Printed website wireframes and cards arranged on a desk",
+  "remote-video-post-production-workflow": "Camera and shot notes on a video editing desk",
+  "agency-onboarding-access-and-approvals": "A day planner, a keycard and a checklist",
+  "white-label-vs-direct-agency-delivery": "Two work folders arranged on either side of a project brief"
+}
 const validServices = new Set(SERVICES.map(service => service.slug))
 const slugs = new Set()
 
@@ -16,7 +29,8 @@ const rows = articles.map(([slug, title, service, excerpt, sections], index) => 
     throw new Error('Invalid article: ' + slug)
   }
   slugs.add(slug)
-  const video = service === 'video-production'
+  const coverAlt = coverDescriptions[slug]
+  if (!coverAlt) throw new Error('Missing cover description: ' + slug)
   const related = index === 1 ? articles[0] : articles[1]
   const source = service === 'ai-search-visibility'
     ? '<p>Further reading: <a href="https://developers.google.com/search/docs/appearance/ai-features">Google Search Central on AI features and your website</a>.</p>'
@@ -35,8 +49,8 @@ const rows = articles.map(([slug, title, service, excerpt, sections], index) => 
       '">share your brief and timeline</a>. For a smaller first engagement, see <a href="/blog/' +
       related[0] + '">' + escape(related[1]) + '</a>.</p>' + source +
       '<p><em>Cover image: AI-generated editorial illustration.</em></p>',
-    cover_image_url: origin + assetRoot + (video ? '/video.jpg' : '/partnership.jpg'),
-    cover_image_alt: video ? 'Camera and shot notes on a video editing desk' : 'Two people reviewing printed layouts at a shared studio table',
+    cover_image_url: origin + assetRoot + '/' + slug + '.jpg',
+    cover_image_alt: coverAlt,
     meta_description: excerpt,
     author: null,
     status: 'published',
@@ -46,9 +60,14 @@ const rows = articles.map(([slug, title, service, excerpt, sections], index) => 
   }
 })
 
-for (const cover of ['partnership.jpg', 'video.jpg']) {
+const coverHashes = new Set()
+for (const { slug } of rows) {
+  const cover = slug + '.jpg'
   const asset = await fs.readFile(new URL('../public' + assetRoot + '/' + cover, import.meta.url))
   if (asset[0] !== 0xff || asset[1] !== 0xd8 || asset.length < 10000) throw new Error('Invalid JPEG: ' + cover)
+  const hash = createHash('sha256').update(asset).digest('hex')
+  if (coverHashes.has(hash)) throw new Error('Duplicate cover artwork: ' + cover)
+  coverHashes.add(hash)
 }
 
 console.table(rows.map(({ slug, title }) => ({ slug, title })))
