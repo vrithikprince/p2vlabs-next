@@ -209,7 +209,7 @@ export default function Loader({ onDone }) {
           <span ref={vRef}   className="ink-char" aria-hidden="true">V</span>
           <span ref={labsRef} className="ink-labs" aria-hidden="true">Labs</span>
         </div>
-        <div ref={tagRef} className="ink-tag">Pixels · Purpose · Visuals</div>
+        <div ref={tagRef} className="ink-tag">Pixels to Visuals</div>
       </div>
     </div>
   )

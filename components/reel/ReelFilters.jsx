@@ -21,7 +21,7 @@ export default function ReelFilters({ active, onChange }) {
            above the work, and a coloured active state would compete with
            the imagery for the eye. */
         <button
-          key={f}
+          key={f} aria-pressed={active===f}
           onClick={() => onChange(f)}
           className={`reel-filter-btn px-4 py-2 rounded-md text-[12px] tracking-[0.08em] uppercase font-semibold border transition-colors ${
             active === f

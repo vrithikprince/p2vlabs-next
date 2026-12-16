@@ -1,0 +1,58 @@
+.desk *{box-sizing:border-box}
+.desk{margin:0;color:#101129;background:#f8f8f3;font:16px Arial,sans-serif;--ink:#101129;--blue:#183bfa}
+.desk{position:relative;height:100svh;min-height:620px;overflow:hidden;isolation:isolate;background-image:linear-gradient(#28458910 1px,transparent 1px),linear-gradient(90deg,#28458910 1px,transparent 1px);background-size:26px 26px;background-position:center}
+.desk button,.desk a{font:inherit;cursor:pointer;color:inherit;border:none;background:none;text-decoration:none}
+.desk button:focus-visible,.desk a:focus-visible{outline:3px solid #ff7425;outline-offset:4px}
+.desk header,.desk nav,.desk #skip{position:absolute;display:flex;align-items:center;z-index:4}
+.desk header{top:22px;left:3%;right:3%;justify-content:space-between}
+.desk .status,.desk #replay,.desk #skip{font: bold 12px 'Courier New',monospace;letter-spacing:.04em}
+.desk i{display:inline-block;width:10px;height:10px;background:#c1f72a;border:1.5px solid;border-radius:50%;margin-right:5px}
+.desk #replay,.desk #skip{border:1.5px solid;border-radius:30px;padding:11px 16px;background:white;box-shadow:2px 2px}
+.desk #skip{bottom:6%;left:50%;transform:translateX(-50%);display:none}
+.desk .centre{position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);width:min(44vw,73vh,760px);text-align:center}
+.desk #logo{width:100%;overflow:visible;display:block}
+.desk #beaker{transform-origin:403px 46px}
+.desk #two{transform-origin:103px 90px}
+.desk .wave{animation:wave 1.25s linear infinite}
+.desk .back{animation-direction:reverse;animation-duration:1.7s}
+@keyframes wave{to{transform:translateX(-56px)}}
+.desk #foam rect,.desk #steam rect{animation:rise var(--t) ease-in infinite;animation-delay:var(--delay)}
+@keyframes rise{0%{transform:translateY(0);opacity:0}25%{opacity:.9}85%{opacity:.8}100%{transform:translateY(var(--dy,-37px));opacity:0}}
+.desk h1{font-size:clamp(15px,1.48vw,25px);letter-spacing:-.035em;margin:0}
+.desk .centre p{margin:13px 0 0;font:italic bold clamp(18px,1.7vw,30px) Georgia;transform:rotate(-3deg);color:var(--blue)}
+.desk em{background:linear-gradient(transparent 59%,#ceff35 59%)}
+.desk nav{bottom:3.4%;left:50%;transform:translateX(-50%);background:white;border:1.5px solid;padding:6px;box-shadow:0 4px var(--ink);border-radius:50px;white-space:nowrap}
+.desk nav a{display:inline-block;padding:13px 19px;font-weight:700;font-size:14px;border-radius:50px}
+.desk nav a:last-child{background:var(--blue);color:white}
+.desk nav a:hover,.desk #replay:hover,.desk #skip:hover{background:#ceff35;color:var(--ink)}
+.desk .object{position:absolute;top:var(--y);left:var(--x);width:min(var(--w),27vh);padding:0;transform:translate(-50%,-50%) rotate(var(--r));transition:transform .25s;animation:pop .52s backwards cubic-bezier(.2,.8,.22,1.25);animation-delay:var(--lag)}
+@keyframes pop{from{opacity:0;scale:.8;translate:0 22px}}
+.desk .object:hover,.desk .object:focus-visible{transform:translate(-50%,-50%) rotate(0) scale(1.12);z-index:3}
+.desk .object img{display:block;width:100%;filter:drop-shadow(1px 5px 4px #17133133)}
+.desk .object span{position:absolute;bottom:0;left:50%;transform:translateX(-50%) rotate(-4deg);white-space:nowrap;background:var(--ink);color:white;font:bold clamp(12px,1vw,16px) 'Courier New',monospace;padding:6px 11px;box-shadow:2px 2px 0 #fff}
+.desk .object:hover span,.desk .object:focus-visible span{background:var(--blue)}
+.desk .object:nth-child(3) span,.desk .object:nth-child(5) span{background:#ceff35;color:var(--ink)}
+.desk .object:nth-child(4) span{background:#ff692d;color:var(--ink)}
+.desk.playing :is(header,nav,#objects){display:none}
+.desk.playing :is(h1,.centre p){visibility:hidden}
+.desk .centre{transition:top .45s ease,translate .45s ease}
+.desk.playing .centre{translate:0 calc((1.2em + 13px + clamp(18px,1.7vw,30px)) / 2);transition:none}
+.desk:not(.playing) :is(h1,.centre p,nav,header){animation:reveal .45s ease both}
+@keyframes reveal{from{opacity:0}}
+.desk.playing #skip{display:block}
+.desk.playing .centre{top:50%}
+@media(min-width:761px){
+.desk .object:nth-child(5){width:min(12vw,18vh);top:75%}
+}
+@media(max-width:760px){
+.desk header{top:14px;left:5%;right:5%}
+.desk .status,.desk #replay{font-size:10px}
+.desk .centre{width:min(83%,72vh);top:47%}
+.desk .object{width:min(28vw,16vh);left:var(--mx);top:var(--my)}
+.desk .object span{font-size:11px;padding:4px 6px}
+.desk nav{padding:4px;bottom:max(3%,env(safe-area-inset-bottom))}
+.desk nav a{font-size:clamp(10px,3vw,14px);padding:12px 2.1vw}
+}
+@media(prefers-reduced-motion:reduce){.desk *{animation:none!important;transition:none!important}}
+
+.desk h1{font-weight:700}

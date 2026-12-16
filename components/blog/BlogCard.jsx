@@ -16,7 +16,7 @@ export default function BlogCard({ post }) {
   return (
     <Link
       href={`/blog/${post.slug}`}
-      className="group block font-plex"
+      className="lab-card group block font-plex"
     >
       {/* Placeholder tint is amp-surface (#f2f4f8), inline because the
           aspect-ratio next to it has to be inline anyway. */}

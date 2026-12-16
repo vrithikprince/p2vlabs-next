@@ -53,7 +53,7 @@ export async function saveLead(input) {
     business:        (input?.business || '').trim() || null,
     email:           email || null,
     phone:           phone || null,
-    service_interest: Array.isArray(input?.services) ? input.services.slice(0, 8) : [],
+    service_interest: Array.isArray(input?.services) ? input.services.slice(0, 10) : [],
     budget_range:    input?.budget   || null,
     timeline:        input?.timeline || null,
     message:         message || null,

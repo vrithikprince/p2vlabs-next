@@ -1,13 +1,12 @@
 'use client'
-import { useEffect, useState } from 'react'
-import { gsap } from 'gsap'
+import {Pages} from '../../components/layout/Deck'
+import { useState } from 'react'
 
 import VideoModal from './VideoModal.jsx'
 import PhotoLightbox from './PhotoLightbox.jsx'
 import ReelFilters from './ReelFilters.jsx'
-import ReelGrid from './ReelGrid.jsx'
+import ReelCard from './ReelCard.jsx'
 import EmptyState from '../ui/EmptyState.jsx'
-import Rule from '../ui/Rule.jsx'
 
 /**
  * Client wrapper for the /reel page. Receives the initial (server-fetched)
@@ -22,33 +21,6 @@ export default function ReelClient({ videoItems, photoItems }) {
   const [lbItems,       setLbItems]       = useState([])
   const [lbIndex,       setLbIndex]       = useState(0)
   const [lbOpen,        setLbOpen]        = useState(false)
-
-  /* Header entrance animation */
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from('.reel-page-title', {
-        yPercent: 105, duration: 0.9, ease: 'power4.out',
-      })
-      gsap.from('.reel-page-desc', {
-        opacity: 0, y: 22, duration: 0.7, ease: 'power3.out', delay: 0.2,
-      })
-      gsap.from('.reel-filter-btn', {
-        opacity: 0, y: 16, stagger: 0.06, duration: 0.5, ease: 'power3.out', delay: 0.3,
-      })
-    })
-    return () => ctx.revert()
-  }, [])
-
-  /* Re-animate cards on filter change */
-  useEffect(() => {
-    const cards = document.querySelectorAll('.reel-grid-card')
-    if (!cards.length) return
-    gsap.fromTo(
-      cards,
-      { opacity: 0, y: 35 },
-      { opacity: 1, y: 0, stagger: 0.07, duration: 0.55, ease: 'power3.out', overwrite: true }
-    )
-  }, [filter])
 
   /* Filter logic preserved from original */
   const filteredVideos = (() => {
@@ -82,7 +54,7 @@ export default function ReelClient({ videoItems, photoItems }) {
   }
 
   return (
-    <div className="font-plex bg-white pt-16 pb-24 md:pb-10">
+    <div className="shelf">
       {videoModal && <VideoModal item={videoModal} onClose={() => setVideoModal(null)} />}
       {lbOpen && (
         <PhotoLightbox
@@ -93,41 +65,10 @@ export default function ReelClient({ videoItems, photoItems }) {
         />
       )}
 
-      <div className="px-5 md:px-10 lg:px-20 py-16 max-w-7xl mx-auto">
-        <div className="mb-12">
-          {/* amp eyebrow - dot + 13px semibold caption, same as the homepage
-              section heads. Navy is this page's one accent (it's what the
-              homepage reel preview already hovers to), so it leads here. */}
-          <p className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-amp-caption mb-5">
-            <span className="w-1.5 h-1.5 rounded-full bg-amp-navy" />
-            Selected Work
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
-            <h1 className="font-plex text-5xl md:text-6xl font-semibold text-black leading-tight tracking-[-0.01em] clip-wrap">
-              <span className="reel-page-title block">The Reel</span>
-            </h1>
-            <p className="reel-page-desc text-amp-body leading-relaxed self-end text-lg">
-              A curated selection of work across video, photography, and social content -
-              each piece built for a specific brand, platform, and purpose.
-            </p>
-          </div>
-
-          <Rule className="mb-8" />
-
-          <ReelFilters active={filter} onChange={setFilter} />
-        </div>
-
-        {isEmpty && <EmptyState label="No work in this category yet." />}
-
-        <ReelGrid
-          videos={filteredVideos}
-          photos={filteredPhotos}
-          isFood={isFood}
-          showBoth={showBoth}
-          onVideoClick={setVideoModal}
-          onPhotoClick={openLightbox}
-        />
-      </div>
-    </div>
-  )
-}
+      <div className="shelf-head"><h1>Selected work.</h1><a href="/contact">Start a project ↗</a></div>
+ <ReelFilters active={filter} onChange={setFilter}/>
+ {isEmpty?<EmptyState label="No work in this category yet."/>:
+ <Pages key={filter} wide>
+ {filteredVideos.map(item=><ReelCard key={'v'+item.id} variant="video" item={item} onClick={()=>setVideoModal(item)}/>)}
+ {filteredPhotos.map(item=><ReelCard key={'p'+item.id} variant="masonry" item={item} onClick={()=>openLightbox(filteredPhotos,item)}/>)}
+ </Pages>}</div>)}

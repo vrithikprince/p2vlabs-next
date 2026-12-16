@@ -439,7 +439,7 @@ export default function LeadCapture() {
                     onChange={(e) => setMessage(e.target.value)}
                     onFocus={() => setFocused('message')}
                     onBlur={() => setFocused('none')}
-                    placeholder="A brand film, a menu shoot, monthly reels, getting found on Google - whatever's on your mind."
+                    placeholder="Your website, search visibility, a new campaign or a shoot."
                     className="w-full rounded-md border border-amp-hairline bg-white px-4 py-3 text-[15px] text-black placeholder-amp-caption/70 leading-relaxed resize-y transition-colors focus:outline-none focus:border-black"
                   />
                 </div>

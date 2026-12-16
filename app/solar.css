@@ -1,0 +1,122 @@
+/* Keep the illustration links outside the path of the planets. */
+.desk.playing .solar,.desk.mixing .solar{display:none}
+/* One path for the faint track and the eight animated buttons. */
+.desk .orbit.second{
+ --tilt:14deg;
+ inset:48% auto auto 50%;
+ width:min(91vw,177dvh);
+ height:46dvh;
+ transform:translate(-50%,-50%) rotate(var(--tilt));
+ border-radius:50%;
+ border:1px dashed color-mix(in srgb,var(--line) 60%,transparent);
+ z-index:2;
+}
+.desk .world img{rotate:calc(-1 * var(--tilt))}
+@media(orientation:portrait){
+ .desk .orbit.second{--tilt:21deg;width:89vw;height:32dvh;top:47%}
+}
+@media(orientation:portrait) and (min-aspect-ratio:3/4){
+ .desk .orbit.second{width:80vw;height:35dvh}
+}
+@media(orientation:landscape) and (min-aspect-ratio:2/1){
+ .desk .orbit.second{--tilt:11deg}
+}
+@media(orientation:landscape){
+ .desk #objects .object:nth-child(7){top:10%;left:31%}
+ .desk #objects .object:nth-child(10){top:84%;left:71%}
+ .desk #objects .object:nth-child(1){left:21%;top:34%;width:min(12vw,16vh)}
+ .desk #objects .object:nth-child(6){left:79%;top:62%;width:min(12vw,16vh)}
+}
+
+.desk .world{position:absolute;top:0;left:0;pointer-events:auto;display:grid;place-items:center;width:clamp(44px,6vmin,76px);aspect-ratio:1;border-radius:50%;padding:0;offset-path:ellipse(50% 50% at 50% 50%);offset-rotate:0deg;offset-anchor:center;animation:revolve 120s linear infinite;animation-delay:var(--phase)}
+@keyframes revolve{to{offset-distance:100%}}
+.desk .world img{width:calc(clamp(27px,4.4vmin,54px) * var(--size));max-width:none;filter:drop-shadow(0 1px 1px #fff) drop-shadow(0 2px 3px #080d313d);transition:transform .24s}
+.desk .world:is(:hover,:focus-visible,[aria-pressed=true]) img{transform:scale(1.32)}
+.desk .system[data-paused=true] .world{animation-play-state:paused}
+.desk .centre{width:min(39vw,59vh);top:49%}
+.desk .fact-card{position:absolute;pointer-events:none;top:49%;left:50%;transform:translate(-50%,-50%);width:min(38vw,380px);background:var(--surface);border:2px solid;border-radius:20px;box-shadow:4px 5px #0c1225;display:flex;align-items:center;gap:16px;text-align:left;padding:20px;z-index:3}
+.fact-card img{width:24%}
+.fact-card strong{font:bold 25px/1 Arial;letter-spacing:-.045em;color:var(--signal)}
+.fact-card p{font-size:15px;line-height:1.35;margin-top:6px}
+.desk:has(.fact-card) .centre{opacity:0;pointer-events:none}
+.desk .object:nth-child(1),.desk .object:nth-child(4){left:11.5%}
+.desk .object:nth-child(3),.desk .object:nth-child(6){left:88.5%}
+.desk .object:nth-child(2){width:min(10vw,15vh);top:10%;left:50%}
+.desk .object:nth-child(5){width:min(9vw,11.5vh);top:81.5%;left:50%}
+.desk .object:nth-child(7),.desk .object:nth-child(8){top:12%}
+.desk .object:nth-child(9),.desk .object:nth-child(10){top:81%}
+.desk .object{width:min(var(--w),21vh,15vw)}
+.desk .object span{font-size:clamp(10px,.95vw,15px);padding:4px 8px}
+@media(orientation:portrait){
+.desk .centre{width:min(61vw,44vh);top:47.5%}
+.desk .world{width:40px}
+.desk .world img{width:calc(clamp(18px,5.4vw,32px) * var(--size))}
+.desk .fact-card{width:68vw;padding:13px;gap:10px;top:47%}
+.fact-card strong{font-size:21px}
+.fact-card p{font-size:13px;margin-top:3px}
+.desk #objects .object{width:min(19vw,10vh,118px);top:var(--my);left:var(--mx);translate:0 0}
+.desk #objects .object:nth-child(2){top:18%}
+.desk #objects .object:nth-child(5){top:73%}
+.desk #objects .extra{width:min(10vw,5.5vh,65px)}
+.desk #objects .extra:nth-child(7),.desk #objects .extra:nth-child(8){top:34%}
+.desk #objects .extra:nth-child(9),.desk #objects .extra:nth-child(10){top:82%}
+.desk .object span{font-size:clamp(9px,2.5vw,13px);padding:3px 5px}
+.desk .centre p{font-size:clamp(13px,2.2vh,21px);margin-top:5px}
+.desk h1{font-size:clamp(11px,3.2vw,20px)}
+}
+@media(orientation:portrait) and (max-aspect-ratio: 3/4){
+.desk #objects .object:nth-child(1),.desk #objects .object:nth-child(3){top:22%}
+.desk #objects .extra:nth-child(7),.desk #objects .extra:nth-child(8){top:32%}
+}
+@media(orientation:portrait) and (min-aspect-ratio: 3/4){
+.desk .centre{width:49vw}
+.desk #objects .extra:nth-child(7),.desk #objects .extra:nth-child(8){top:35%}
+.desk .fact-card{width:50vw}
+.desk #objects .object:nth-child(4),.desk #objects .object:nth-child(6){top:71%}
+}
+@media(orientation:landscape) and (max-height:680px){
+.desk .centre{width:min(36vw,54vh)}
+.desk .centre p{margin-top:4px;font-size:14px}
+.desk h1{font-size:12px}
+.desk .world{width:34px}
+.desk .world img{width:calc(4.5vh * var(--size))}
+.desk .fact-card{padding:10px;font-size:13px}
+.fact-card p{font-size:12px}
+.desk .object:nth-child(5){top:80%;width:10vh}
+.desk .object.extra{width:min(7vw,11vh)}
+.desk nav a{padding:7px 12px}
+}
+@media(orientation:landscape) and (max-height:500px){
+.desk .object:nth-child(5){left:40%;top:77%}
+.desk .object:nth-child(2){top:11%}
+.desk .object span{font-size:9px;padding:2px 4px}
+.desk .centre{width:min(34vw,45vh)}
+.desk .centre p{display:none}
+.desk nav{bottom:1.5%;padding:2px}
+.desk nav a{font-size:11px;padding:6px 10px}
+.desk .world{width:28px}
+}
+@media(prefers-reduced-motion:reduce){
+.desk .world{animation:revolve 120s linear var(--phase) infinite paused!important}
+}
+
+
+.desk .orbit-controls{position:absolute;bottom:4%;left:2.5%;z-index:4;display:flex;align-items:center;gap:7px}
+.desk .orbit-controls #replay{position:static;transform:none}
+.desk .orbit-toggle{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid;background:var(--surface);box-shadow:2px 3px #07091c}
+.desk .orbit-toggle:hover{background:var(--lime);color:var(--ink)}
+@media(orientation:portrait){.desk .orbit-controls{bottom:13%;left:50%;transform:translateX(-50%);white-space:nowrap}.desk .orbit-controls #replay{font-size:10px;padding:7px 10px}}
+@media(orientation:landscape) and (max-width:940px){.desk .orbit-controls #replay{font-size:0;padding:6px}.desk .orbit-controls #replay:after{content:'↻';font-size:17px}}
+@media(prefers-reduced-motion:reduce){.desk .orbit-toggle{display:none}}
+
+.desk #objects .object:nth-child(n){
+ --sticker-unit:min(16vw,21dvh,260px);
+ width:calc(var(--sticker-unit) * var(--sticker-scale));
+}
+@media(orientation:portrait){
+ .desk #objects .object:nth-child(n){--sticker-unit:min(20vw,10.2dvh,130px)}
+ .desk #objects .object::before{content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+}
+@media(orientation:landscape) and (max-height:500px){
+ .desk #objects .object:nth-child(n){--sticker-unit:18dvh}
+}

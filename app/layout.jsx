@@ -1,34 +1,12 @@
-import { Inter, IBM_Plex_Sans } from 'next/font/google'
 import RootClient from '../components/layout/RootClient.jsx'
 import { SITE_URL, SITE_NAME, SITE_LOCALE, organizationJsonLd } from '../lib/seo.js'
 import './globals.css'
 
-/**
- * Next.js Font Optimization - self-hosts each family as a single woff2 with
- * `font-display: swap`, instead of a render-blocking <link rel="stylesheet">
- * from fonts.googleapis.com. Each is exposed as a CSS custom property that
- * the Tailwind theme and globals.css reference.
- *
- * Playfair Display was dropped when the site moved to the amp system: after
- * the migration nothing rendered in it, but it was still being downloaded on
- * every page load - a whole webfont's worth of bytes for zero glyphs.
- */
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  variable: '--font-inter',
-  display:  'swap',
-})
-
-/* IBM Plex Sans - the display/UI family across the amp system. Amplitude's
- * own marketing site loads this as its body/label family (Gellix is the
- * licensed face it renders; Plex is the documented open substitute). */
-const plexSans = IBM_Plex_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-plex',
-  display:  'swap',
-})
+import './desk.css'
+import './lab.css'
+import './studio.css'
+import './solar.css'
+import './journal.css'
 
 export const metadata = {
   /* metadataBase is the canonical host. Every relative URL in this
@@ -43,7 +21,7 @@ export const metadata = {
      could only output the older one. The content services are still named
      first; the search half is now named at all. */
   title: {
-    default: 'P2V Labs - AEO & SEO Studio in Ahmedabad',
+    default: 'P2V Labs | SEO, AEO & Online Growth Agency in Ahmedabad',
     template: '%s | P2V Labs',
   },
   alternates: { canonical: '/' },
@@ -72,19 +50,19 @@ export const metadata = {
     locale: SITE_LOCALE,
     url: '/',                  /* resolved against metadataBase → SITE_URL */
     siteName: SITE_NAME,
-    title: 'P2V Labs - AEO & SEO Studio in Ahmedabad',
+    title: 'P2V Labs | SEO, AEO & Online Growth Agency in Ahmedabad',
     description:
       'Content, websites and search visibility for brands across Gujarat - built to be found on Google and cited by AI.',
     images: [{
       url: '/og-image.jpg',    /* resolved → https://p2vlabs.in/og-image.jpg */
       width: 1200,
       height: 630,
-      alt: 'P2V Labs - AEO & SEO Studio in Ahmedabad',
+      alt: 'P2V Labs | SEO, AEO & Online Growth Agency in Ahmedabad',
     }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'P2V Labs - AEO & SEO Studio in Ahmedabad',
+    title: 'P2V Labs | SEO, AEO & Online Growth Agency in Ahmedabad',
     description: 'Content, websites and search visibility. Ahmedabad.',
     images: ['/og-image.jpg'],
   },
@@ -114,7 +92,7 @@ export const metadata = {
     icon: [
       { url: '/favicon.ico',        sizes: '16x16 32x32 48x48' },
       { url: '/icon.png',           type: 'image/png', sizes: '512x512' },
-      { url: '/icons/icon.svg',     type: 'image/svg+xml' },
+      { url: '/growth-lab/mark.svg',     type: 'image/svg+xml' },
     ],
     shortcut: '/favicon.ico',       // legacy <link rel="shortcut icon">
     apple:    '/apple-icon.png',    // 180×180 iOS home-screen icon
@@ -132,7 +110,8 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${plexSans.variable}`}>
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{__html:"try{var h=new Date().getHours(),m=localStorage.getItem('p2v-mode')||'auto';document.documentElement.dataset.light=(m==='auto'?h<6||h>=18:m==='night')?'night':'day'}catch(e){}"}}/></head>
       <body className="min-h-screen bg-white">
         {/* Footer portal target - deliberately the first node in <body>,
             before everything RootClient renders. Footer.jsx portals its

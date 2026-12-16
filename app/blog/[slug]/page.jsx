@@ -1,3 +1,4 @@
+import {Reader} from '../../../components/layout/Deck'
 import { notFound } from 'next/navigation'
 import BlogArticle from '../../../components/blog/BlogArticle.jsx'
 import PostCTA from '../../../components/blog/PostCTA.jsx'
@@ -64,7 +65,7 @@ export default async function BlogPost({ params }) {
   ])
 
   return (
-    <div className="pt-16">
+    <Reader>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -75,6 +76,4 @@ export default async function BlogPost({ params }) {
       />
       <BlogArticle post={post} />
       <PostCTA kind="blog" slug={post.slug} title={post.title} />
-    </div>
-  )
-}
+    </Reader>)}

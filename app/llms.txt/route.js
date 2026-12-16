@@ -28,9 +28,8 @@ export const revalidate = 3600
 export async function GET() {
   const body = `# ${SITE_NAME}
 
-> A content and search visibility studio in Ahmedabad, Gujarat, India.
-> We produce video and photography, and we build websites engineered to be
-> found on Google and cited by AI answer engines.
+> SEO, AEO and online growth agency in Ahmedabad, Gujarat, India.
+> We build websites and produce editorial, video and photography content.
 
 ${SITE_NAME} is run by Vrithik Prince and Payal Chetwani. We work with
 restaurants, D2C brands, automotive and retail businesses, and founder-led
@@ -62,6 +61,9 @@ with scope. The authoritative list is ${SITE_URL}/packages.
 
 ## Key pages
 
+- ${SITE_URL}/services - SEO, AI visibility and web services
+- ${SITE_URL}/production - content production
+- ${SITE_URL}/agency-partners - white-label agency delivery
 - ${SITE_URL}/ - what we do, with worked examples
 - ${SITE_URL}/packages - full pricing for every service
 - ${SITE_URL}/reel - portfolio of video and photography work

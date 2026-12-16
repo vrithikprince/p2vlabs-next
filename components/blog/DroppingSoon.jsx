@@ -13,10 +13,10 @@ export default function DroppingSoon({ kind = 'blog' }) {
   const label  = isBlog ? 'Writing' : 'Filmmaking'
 
   return (
-    <section className="font-plex bg-white py-24 md:py-32 px-5 md:px-10 lg:px-20">
+    <section className="font-plex py-24 md:py-32 px-5 md:px-10 lg:px-20">
       <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
 
-        <div className="lg:col-span-7">
+        <div className="lg:col-span-7"><img width="112" height="112" src={isBlog?"/growth-lab/folder.svg":"/growth-lab/camera.svg"} alt="" />
           <p className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-amp-caption mb-7">
             <span className="w-1.5 h-1.5 rounded-full bg-amp-navy" />
             {isBlog ? 'The P2V Journal' : 'The P2V Reel Diary'}

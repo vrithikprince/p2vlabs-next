@@ -46,7 +46,7 @@ export default function BlogArticle({ post }) {
           {post.title}
         </h1>
 
-        {post.excerpt && (
+        {post.excerpt && !post.content_html?.replace(/<[^>]*>/g,'').trim().startsWith(post.excerpt.trim()) && (
           <p className="text-lg md:text-xl text-amp-body leading-relaxed mb-2">
             {post.excerpt}
           </p>

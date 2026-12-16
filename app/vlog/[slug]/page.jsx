@@ -1,3 +1,4 @@
+import {Reader} from '../../../components/layout/Deck'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import VlogPlayer from '../../../components/vlog/VlogPlayer.jsx'
@@ -86,7 +87,7 @@ export default async function VlogPost({ params }) {
   ])
 
   return (
-    <div className="pt-16">
+    <Reader>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -146,6 +147,4 @@ export default async function VlogPost({ params }) {
       </article>
 
       <PostCTA kind="vlog" slug={post.slug} title={post.title} />
-    </div>
-  )
-}
+    </Reader>)}

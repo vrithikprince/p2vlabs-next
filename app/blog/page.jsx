@@ -1,7 +1,5 @@
-import BlogCard from '../../components/blog/BlogCard.jsx'
+import Journal from '../../components/blog/Journal'
 import DroppingSoon from '../../components/blog/DroppingSoon.jsx'
-import PageHeader from '../../components/layout/PageHeader.jsx'
-import JournalIllustration from '../../components/illustrations/JournalIllustration.jsx'
 import { getPublishedBlogPosts } from '../../lib/cms.js'
 import { breadcrumbsJsonLd, buildPageMetadata } from '../../lib/seo.js'
 
@@ -34,7 +32,7 @@ export default async function BlogIndex() {
 
   if (!posts.length) {
     return (
-      <div className="pt-16">
+      <div className="shelf">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
@@ -45,27 +43,12 @@ export default async function BlogIndex() {
   }
 
   return (
-    <div className="pt-16">
+    <div className="shelf">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
-      <PageHeader
-        kicker="The P2V Journal"
-        title="Writing on craft"
-        italic="+ commerce."
-      >
-        <JournalIllustration />
-      </PageHeader>
-
-      <section className="px-5 md:px-10 lg:px-20 pt-4 pb-20">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
-          {posts.map((post) => (
-            <BlogCard key={post.id} post={post} />
-          ))}
-        </div>
-      </section>
-
+      <Journal posts={posts}/>
     </div>
   )
 }

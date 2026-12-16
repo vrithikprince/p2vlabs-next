@@ -1,7 +1,6 @@
+import {Pages} from '../../components/layout/Deck'
 import VlogCard from '../../components/vlog/VlogCard.jsx'
 import DroppingSoon from '../../components/blog/DroppingSoon.jsx'
-import PageHeader from '../../components/layout/PageHeader.jsx'
-import FilmsIllustration from '../../components/illustrations/FilmsIllustration.jsx'
 import { getPublishedVlogPosts } from '../../lib/cms.js'
 import { breadcrumbsJsonLd, buildPageMetadata } from '../../lib/seo.js'
 
@@ -27,7 +26,7 @@ export default async function VlogIndex() {
 
   if (!posts.length) {
     return (
-      <div className="pt-16">
+      <div className="shelf">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
@@ -38,27 +37,10 @@ export default async function VlogIndex() {
   }
 
   return (
-    <div className="pt-16">
+    <div className="shelf">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
       />
-      <PageHeader
-        kicker="The P2V Reel Diary"
-        title="Films from the"
-        italic="studio floor."
-      >
-        <FilmsIllustration />
-      </PageHeader>
-
-      <section className="px-5 md:px-10 lg:px-20 pt-4 pb-20">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 md:gap-12">
-          {posts.map((post) => (
-            <VlogCard key={post.id} post={post} />
-          ))}
-        </div>
-      </section>
-
-    </div>
-  )
-}
+      <div className="shelf-head"><h1>Studio films.</h1><a href="/search">Search ↗</a></div>
+<Pages wide>{posts.map(post=><VlogCard key={post.id} post={post}/>)}</Pages></div>)}

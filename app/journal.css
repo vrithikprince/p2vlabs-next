@@ -1,0 +1,33 @@
+.journal{display:flex;flex:1;min-height:0;flex-direction:column;gap:10px;outline:none}
+.fan{display:grid;place-items:center;flex:1;min-height:0;overflow:clip;isolation:isolate;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none;container-type:size}
+.note{grid-area:1/1;width:min(78cqw,74cqh,430px);height:min(91cqh,108cqw,555px);display:flex;flex-direction:column;padding:clamp(8px,2cqh,16px);background:#fffef9;color:#101129;border:2px solid;border-radius:clamp(14px,3cqh,24px);box-shadow:0 4px 0 #101129,0 10px 24px #070b2330;transform-origin:50% 74%;will-change:transform;position:relative;-webkit-user-drag:none}
+.journal .note[hidden]{display:none}
+.note[aria-hidden=true]:after{content:"";position:absolute;inset:0;border-radius:inherit;background:#19245220;pointer-events:none}
+.note-photo{width:100%;flex:1;min-height:0;position:relative;background:#e5eafa;border-radius:12px;overflow:hidden}
+.note-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.note-photo img[src$=".svg"]{object-fit:contain;padding:5%}
+.note-body{padding:clamp(8px,2.3cqh,18px) 2% 1%}
+.note-meta{display:flex;justify-content:space-between;align-items:center;font:700 clamp(10px,2cqh,13px) monospace;text-transform:uppercase;letter-spacing:.06em}
+.note-meta span{background:#ceff35;border:1px solid;border-radius:16px;padding:2px 8px}
+.journal .note h2{font:800 clamp(17px,min(4.65cqh,5.7cqw),30px)/1.08 Arial;letter-spacing:-.045em;margin:clamp(7px,1.8cqh,14px) 0;overflow-wrap:anywhere}
+.note-read{font:bold 14px Arial;color:#153bda}
+.note:hover .note-read{text-decoration:underline}
+.gesture{text-align:center;font:12px/1.35 monospace;opacity:.82}
+.journal .turn button{min-height:42px}
+@container (max-height:430px){
+ .note{width:min(78cqw,78cqh);padding:8px}
+ .note-body{padding-top:7px}
+ .note-read{display:none}
+ .journal .note h2{font-size:clamp(15px,4.3cqh,19px)}
+}
+@container (max-height:290px){
+ .note{height:83cqh;width:min(72cqw,440px);display:grid;grid-template-columns:32% 1fr;gap:8px;align-items:center}
+ .note[hidden]{display:none}
+ .note-photo{height:100%}
+ .note-meta span{display:none}
+ .journal .note h2{font-size:clamp(13px,2.6cqw,19px)}
+}
+@media(max-height:560px){.gesture{display:none}.journal{gap:2px}.lab-pages[data-route=blog] .shelf{gap:0;padding:0}}
+
+
+@media(min-height:600px){.lab-pages[data-route=blog]:has(.journal){padding-block:1vh 2vh}.lab-pages[data-route=blog] .shelf{gap:1vh}.lab-pages .shelf:has(.journal) h1{font-size:clamp(32px,min(5vw,7vh),64px)!important}}

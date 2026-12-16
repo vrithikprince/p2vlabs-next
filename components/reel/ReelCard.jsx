@@ -20,7 +20,7 @@ export default function ReelCard({ variant, ...rest }) {
 /* ── Video Card ── */
 function VideoCard({ item, onClick }) {
   return (
-    <div className="group cursor-pointer" onClick={onClick}>
+    <div className="group cursor-pointer" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick()}}} onClick={onClick}>
       {/* bg-amp-surface is the cool tile ground the thumbnail loads over -
           the old warm greige read as the cream canvas showing through.
           Kept as the token rather than its hex so it tracks the palette. */}
@@ -97,7 +97,7 @@ function MasonryCard({ item, onClick }) {
   const aspectStyle = { aspectRatio: item.aspectRatio }
 
   return (
-    <div className="group cursor-pointer mb-5 break-inside-avoid" onClick={onClick}>
+    <div className="group cursor-pointer mb-5 break-inside-avoid" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick()}}} onClick={onClick}>
       <div
         className="relative overflow-hidden rounded-[16px] border border-amp-hairline group-hover:border-amp-navy/30 transition-all w-full"
         style={{ ...aspectStyle, backgroundColor: categoryBg[item.subcategory] || '#E8E4DF' }}
@@ -134,7 +134,7 @@ function FoodCinematicItem({ item, index, onClick }) {
   return (
     <div
       className="grid grid-cols-1 md:grid-cols-2 border-b border-amp-hairline last:border-0 group cursor-pointer"
-      onClick={onClick}
+      role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick()}}} onClick={onClick}
     >
       <div
         className={`relative overflow-hidden ${even ? '' : 'md:order-2'}`}

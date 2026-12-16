@@ -28,14 +28,14 @@ import {
  * zero-JS; the only client-state is the show-more flag.
  */
 
-const FAQS = [
+const questions = [
   {
     q: 'What does P2V stand for?',
     a: 'P2V stands for Pixels to Visuals - the journey every brand takes with us, from raw pixels captured on set to finished visuals that build recognition and drive results. The name reflects how we think about content: every frame has a purpose, every visual has a destination. P2V Labs is based in Ahmedabad and works with brands across Gujarat and India.',
   },
   {
     q: 'What does P2V Labs do?',
-    a: 'P2V Labs is a content and search visibility studio based in Ahmedabad. We produce brand films, food and product photography, social reels and corporate video - and we build websites with SEO and AI search visibility, so the work is actually found. Most of our clients are restaurants, D2C brands and founder-led businesses across Gujarat and India who need both: a steady supply of content, and to show up when someone searches or asks an AI for a recommendation.',
+    a: 'P2V Labs is an SEO, AEO and online growth agency in Ahmedabad. We build websites, improve local and organic search visibility, and produce the content that visitors find on those pages.',
   },
   {
     q: 'Where are you based, and do you travel for shoots?',
@@ -71,6 +71,7 @@ const FAQS = [
   },
 ]
 
+const FAQS = [questions[1], ...questions.slice(7), questions[0], ...questions.slice(2,7)]
 const INITIAL_VISIBLE = 3
 
 const faqJsonLd = {
@@ -112,13 +113,7 @@ export default function FAQ() {
           </div>
           <div className="lg:col-span-8 flex items-end">
             <p className="text-amp-body leading-relaxed text-[15px] md:text-base max-w-xl">
-              Pricing, turnaround, scope, and increasingly SEO, AEO, and
-              GenAI workflows - the things every brief eventually asks once
-              the shoot itself stops being the hard part. We've answered
-              these enough times to know exactly where a project usually
-              gets stuck, so what's below are the real answers, not the
-              sales-page version. If your question still isn’t here, send
-              it on WhatsApp and we’ll answer the same day.
+              Explore pricing, AI search visibility and production timelines. For a specific quote, send us your website and project goals.
             </p>
           </div>
         </div>

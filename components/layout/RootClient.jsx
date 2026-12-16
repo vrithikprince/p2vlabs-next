@@ -1,114 +1,40 @@
 'use client'
-import { useEffect, useState } from 'react'
-import { usePathname } from 'next/navigation'
-
-import Loader from './Loader.jsx'
-import CustomCursor from './CustomCursor.jsx'
-import ShutterTransition from './ShutterTransition.jsx'
-import ScrollToTop from './ScrollToTop.jsx'
-import Navbar from './Navbar.jsx'
-import BottomNav from './BottomNav.jsx'
-import FloatingWhatsApp from './FloatingWhatsApp.jsx'
-import ContactSection from '../landing/ContactSection.jsx'
-import Footer from './Footer.jsx'
-import { LoaderContext } from './LoaderContext.jsx'
-
-/**
- * Client wrapper around the entire app. Mirrors the Vite app's Layout.jsx:
- *
- *   - Owns `loaded` state - true once the ink loader's exit timeline finishes.
- *     Persisted to sessionStorage so the loader doesn't replay if RootClient
- *     happens to remount during a soft route change (the symptom: clicking
- *     "View Our Reel" replayed the full 3.3s handwriting animation).
- *   - Provides LoaderContext so Hero / other sections can defer GSAP entrances.
- *   - Triggers ShutterTransition on every pathname change after first paint.
- *   - Mounts CustomCursor, ScrollToTop, Navbar, BottomNav.
- */
-const LOADER_DONE_KEY = 'p2v-loader-done'
-
-export default function RootClient({ children }) {
-  /* Initial state stays `false` so SSR and client first-paint match -
-     prevents hydration mismatch. The sessionStorage check happens in the
-     effect below, immediately after mount. */
-  const [loaded,        setLoaded]   = useState(false)
-  const [transitionKey, setTransKey] = useState(0)
-  const [prevPath,      setPrevPath] = useState(null)
-  const pathname = usePathname()
-
-  /* On mount, if the loader has already played in this tab/session, flip
-     `loaded` to true synchronously. The Loader's own GSAP timeline lives
-     in a child useEffect that runs *before* this parent effect, but it
-     fires off async tweens - by the time the first frame renders, we've
-     already unmounted the Loader, so visually it's a no-op. */
-  useEffect(() => {
-    try {
-      if (sessionStorage.getItem(LOADER_DONE_KEY) === '1') {
-        setLoaded(true)
-      }
-    } catch {
-      /* Some privacy modes throw on sessionStorage access. Fall through
-         and let the loader play - better than a hard error. */
-    }
-  }, [])
-
-  /* First render: capture pathname so we don't fire the shutter on initial mount. */
-  useEffect(() => {
-    if (prevPath === null) {
-      setPrevPath(pathname)
-      return
-    }
-    if (pathname !== prevPath) {
-      setTransKey((k) => k + 1)
-      setPrevPath(pathname)
-      window.scrollTo(0, 0)
-    }
-  }, [pathname, prevPath])
-
-  const handleLoaderDone = () => {
-    try { sessionStorage.setItem(LOADER_DONE_KEY, '1') } catch { /* see above */ }
-    setLoaded(true)
+import Link from 'next/link'
+import {usePathname} from 'next/navigation'
+import {useEffect,useState} from 'react'
+const pages=[['/services','Services'],['/production','Production'],['/reel','Work'],['/agency-partners','Partners'],['/packages','Pricing'],['/blog','Insights'],['/about','About'],['/contact','Let’s talk ↗']]
+const extras=[['/vlog','Films'],['/search','Search'],['/about#faq','FAQ'],['mailto:hello@p2vlabs.in','Email'],['https://wa.me/917048824616','WhatsApp'],['https://clients.p2vlabs.in/login','Client login ↗'],['https://founders.p2vlabs.in/founders','Founders ↗']]
+export default function RootClient({children}){
+ const path=usePathname(),home=path==='/'
+ const [mode,setMode]=useState('auto'),[night,setNight]=useState(false)
+ useEffect(()=>{try{setMode(localStorage.getItem('p2v-mode')||'auto')}catch{}},[])
+ useEffect(()=>{
+  const sync=()=>{
+   const h=new Date().getHours(), dark=mode==='auto'?h<6||h>=18:mode==='night'
+   document.documentElement.dataset.light=dark?'night':'day'
+   setNight(dark)
   }
-
-  return (
-    <LoaderContext.Provider value={{ loaderActive: !loaded }}>
-      {!loaded && <Loader onDone={handleLoaderDone} />}
-      <CustomCursor />
-      <ShutterTransition trigger={transitionKey} />
-      <ScrollToTop />
-      <Navbar />
-      {/* relative + z-10 makes this an explicit, positive-z-index sibling
-          of #footer-portal-root (see app/layout.jsx) - Footer's fixed
-          reveal panel sits at z-0, so this always paints over it. Two
-          explicitly-positioned siblings compared by z-index is the one
-          stacking case every engine gets right; relying on "negative
-          z-index sinks below static content" did not hold up in practice
-          on a page this dense with GSAP-driven layers.
-
-          The closing CTA and the Footer live HERE rather than in each
-          page for two reasons:
-
-          1. Every page gets the same ending - the CTA band and the big
-             wordmark reveal - without ten copies to keep in sync.
-          2. It is what makes the reveal work at all. z-10 only controls
-             ORDER, not coverage: the fixed panel still shows through any
-             transparent pixel above it. The homepage looked fine only
-             because every one of its sections happens to set bg-white,
-             while /blog rendered on a bare `pt-16` wrapper and the
-             wordmark bled straight through the post grid.
-             So page content gets an explicit opaque wrapper, and the
-             Footer's transparent spacer sits OUTSIDE it as a sibling -
-             the one region the panel is allowed to show through.
-             Painting <main> itself would have covered the panel
-             everywhere and killed the reveal instead of fixing it. */}
-      <main className="relative z-10">
-        <div className="bg-white">{children}</div>
-        {/* /contact already opens with this exact block - a second copy
-            would ask the same question twice on one page. */}
-        {pathname !== '/contact' && <ContactSection />}
-        <Footer />
-      </main>
-      <BottomNav />
-      <FloatingWhatsApp />
-    </LoaderContext.Provider>
-  )
+  sync()
+  const t=setInterval(sync,30000)
+  document.addEventListener('visibilitychange',sync)
+  return ()=>{clearInterval(t);document.removeEventListener('visibilitychange',sync)}
+ },[mode])
+ function choose(m){setMode(m);try{localStorage.setItem('p2v-mode',m)}catch{}}
+ const links=entries=>entries.map(([url,label])=><Link key={url} href={url} aria-current={path===url?'page':undefined} onClick={e=>{const d=e.currentTarget.closest('details');if(d)d.open=false}}>{label}</Link>)
+ return <>
+ <a href="#lab-content" className="lab-skip">Skip to content</a>
+ <header className={'console '+(home?'on-desk':'')}>
+ <Link className="signature" href="/"><img src="/growth-lab/mark.svg" width="31" height="38" alt=""/>{home?'Pixels to Visuals':'P2V Labs'}</Link>
+ {!home&&<nav aria-label="Main">{links(pages)}</nav>}
+ <div className="tools">
+ <div className="light-switch">
+ <button title={night?'Switch to day':'Switch to night'} aria-label={night?'Switch to day':'Switch to night'} onClick={()=>choose(night?'day':'night')}>
+ <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round">{night?<path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/>:<><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></>}</svg>
+ </button>
+ <button title="Follow local time · Day from 6 am to 6 pm" aria-pressed={mode==='auto'} onClick={()=>choose('auto')}>Auto</button></div>
+ <details key={path} onKeyDown={e=>{if(e.key==='Escape')e.currentTarget.open=false}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false}}>
+ <summary aria-label="Site directory">☰</summary><nav aria-label="Directory">{links([...pages,...extras])}</nav></details>
+ </div></header>
+ <main id="lab-content" key={path} className={home?'lab-home':'lab-pages'} data-route={path.split('/')[1]}>{children}</main>
+ </>
 }

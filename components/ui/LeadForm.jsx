@@ -3,6 +3,9 @@ import { useState } from 'react'
 import { saveLead } from '../../app/actions/saveLead.js'
 
 const SERVICES = [
+  {id:'seo',label:'SEO'}, {id:'aeo',label:'AEO'},
+  {id:'website',label:'Website development'}, {id:'growth',label:'Online growth'},
+  {id:'automation',label:'AI automation'}, {id:'partner',label:'Agency partnership'},
   { id: 'video',       label: 'Video Production' },
   { id: 'photography', label: 'Photography' },
   { id: 'social',      label: 'Social Content' },
@@ -31,6 +34,7 @@ const TIMELINES = [
  * can attribute leads in the database.
  */
 export default function LeadForm({ source = 'unknown', defaultServices = [], onSuccess }) {
+  const [step,go]=useState(0)
   const [name,       setName]       = useState('')
   const [business,   setBusiness]   = useState('')
   const [email,      setEmail]      = useState('')
@@ -48,11 +52,12 @@ export default function LeadForm({ source = 'unknown', defaultServices = [], onS
 
   const onSubmit = async (e) => {
     e.preventDefault()
+    if(step<2){if(name.trim()&&email.trim())go(step+1);return}
     setError(null)
     setSubmitting(true)
 
     const result = await saveLead({
-      name, business, email, phone, services, budget, timeline, message, source,
+      name, business, email, phone, services, budget, timeline, message, source: source === 'contact-page' ? new URLSearchParams(window.location.search).get('source') || source : source,
     })
 
     setSubmitting(false)
@@ -96,19 +101,20 @@ export default function LeadForm({ source = 'unknown', defaultServices = [], onS
 
   return (
     <form onSubmit={onSubmit} className="font-plex space-y-7">
+      <p className="progress-note">{step+1} / 3 · {["Your details","Project scope","Your brief"][step]}</p>
+      <fieldset hidden={step!==0}>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <input  type="text"  value={name}     onChange={(e) => setName(e.target.value)}     placeholder="Your name *"        required maxLength={120} className={inputCls} />
-        <input  type="text"  value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business / brand"             maxLength={200} className={inputCls} />
-        <input  type="email" value={email}    onChange={(e) => setEmail(e.target.value)}    placeholder="Email *"            required maxLength={200} className={inputCls} />
-        <input  type="tel"   value={phone}    onChange={(e) => setPhone(e.target.value)}    placeholder="Phone (optional)"             maxLength={40}  className={inputCls} />
+        <label>Your name *<input type="text"  value={name}     onChange={(e) => setName(e.target.value)}     placeholder="Your name *"        required maxLength={120} className={inputCls} /></label>
+        <label>Business / brand<input type="text"  value={business} onChange={(e) => setBusiness(e.target.value)} placeholder="Business / brand"             maxLength={200} className={inputCls} /></label>
+        <label>Email *<input type="email" value={email}    onChange={(e) => setEmail(e.target.value)}    placeholder="Email *"            required maxLength={200} className={inputCls} /></label>
+        <label>Phone (optional)<input type="tel"   value={phone}    onChange={(e) => setPhone(e.target.value)}    placeholder="Phone (optional)"             maxLength={40}  className={inputCls} /></label>
       </div>
 
-      <div>
-        <p className={groupLabelCls}>What do you need?</p>
+      </fieldset><fieldset hidden={step!==1}><div><p className={groupLabelCls}>What do you need?</p>
         <div className="flex flex-wrap gap-2">
           {SERVICES.map((s) => (
-            <button key={s.id} type="button" onClick={() => toggleService(s.id)} className={chipCls(services.includes(s.id))}>
+            <button key={s.id} type="button" onClick={() => toggleService(s.id)} aria-pressed={services.includes(s.id)} className={chipCls(services.includes(s.id))}>
               {s.label}
             </button>
           ))}
@@ -119,7 +125,7 @@ export default function LeadForm({ source = 'unknown', defaultServices = [], onS
         <p className={groupLabelCls}>Budget range</p>
         <div className="flex flex-wrap gap-2">
           {BUDGETS.map((b) => (
-            <button key={b.id} type="button" onClick={() => setBudget(b.id)} className={chipCls(budget === b.id)}>
+            <button key={b.id} type="button" onClick={() => setBudget(b.id)} aria-pressed={budget === b.id} className={chipCls(budget === b.id)}>
               {b.label}
             </button>
           ))}
@@ -130,25 +136,26 @@ export default function LeadForm({ source = 'unknown', defaultServices = [], onS
         <p className={groupLabelCls}>Timeline</p>
         <div className="flex flex-wrap gap-2">
           {TIMELINES.map((t) => (
-            <button key={t.id} type="button" onClick={() => setTimeline(t.id)} className={chipCls(timeline === t.id)}>
+            <button key={t.id} type="button" onClick={() => setTimeline(t.id)} aria-pressed={timeline === t.id} className={chipCls(timeline === t.id)}>
               {t.label}
             </button>
           ))}
         </div>
       </div>
 
-      <div>
-        <p className={groupLabelCls}>Tell us about your project</p>
-        <textarea
+      </fieldset><fieldset hidden={step!==2}><div><p className={groupLabelCls}>Tell us about your project</p>
+        <textarea aria-label="Tell us about your project"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={5}
           maxLength={4000}
-          placeholder="What are you shooting? What's the goal? Any references? The more we know, the better the first reply."
+          placeholder="Share your website, goals and any deadlines."
           className="w-full rounded-md border border-amp-hairline px-3.5 py-3 text-sm bg-transparent focus:outline-none focus:border-black transition-colors placeholder-amp-caption/70 leading-relaxed resize-y"
         />
       </div>
 
+      </fieldset>
+      {step>0&&<button type="button" onClick={()=>go(step-1)}>← Back</button>}
       {/* Validation/save failure stays semantically red - error is not a
           brand accent, so it never picks up one of the amp accent hues. */}
       {error && (
@@ -161,7 +168,7 @@ export default function LeadForm({ source = 'unknown', defaultServices = [], onS
           disabled={submitting || !name.trim() || !email.trim()}
           className="inline-flex items-center justify-center gap-3 h-14 px-7 rounded-full bg-amp-ink-pill text-white text-base font-semibold hover:bg-black transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
         >
-          {submitting ? 'Sending…' : 'Send Brief'}
+          {step<2?'Continue':submitting?'Sending…':'Send brief'}
           {!submitting && (
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <line x1="7" y1="17" x2="17" y2="7" />
