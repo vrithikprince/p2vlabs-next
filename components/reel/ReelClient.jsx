@@ -15,7 +15,7 @@ import EmptyState from '../ui/EmptyState.jsx'
  *
  *   <ReelClient videoItems={...} photoItems={...} />
  */
-export default function ReelClient({ videoItems, photoItems }) {
+export default function ReelClient({ videoItems, photoItems, films=false }) {
   const [filter,        setFilter]        = useState('All')
   const [videoModal,    setVideoModal]    = useState(null)
   const [lbItems,       setLbItems]       = useState([])
@@ -40,11 +40,9 @@ export default function ReelClient({ videoItems, photoItems }) {
     return photoItems.filter((p) => p.subcategory === filter || p.tags.includes(filter))
   })()
 
-  const isFood   = filter === 'Food & Restaurant'
   const hasVid   = filteredVideos.length > 0
   const hasPic   = filteredPhotos.length > 0
   const isEmpty  = !hasVid && !hasPic
-  const showBoth = hasVid && hasPic
 
   const openLightbox = (items, item) => {
     const idx = items.findIndex((i) => i.id === item.id)
@@ -65,8 +63,8 @@ export default function ReelClient({ videoItems, photoItems }) {
         />
       )}
 
-      <div className="shelf-head"><h1>Selected work.</h1><a href="/contact">Start a project ↗</a></div>
- <ReelFilters active={filter} onChange={setFilter}/>
+      <div className="shelf-head"><h1>{films ? "Studio films." : "Selected work."}</h1><a href="/contact">Start a project ↗</a></div>
+ {films ? <a className="under" href="/production">Plan a shoot &nearr;</a> : <ReelFilters active={filter} onChange={setFilter}/>}
  {isEmpty?<EmptyState label="No work in this category yet."/>:
  <Pages key={filter} wide>
  {filteredVideos.map(item=><ReelCard key={'v'+item.id} variant="video" item={item} onClick={()=>setVideoModal(item)}/>)}

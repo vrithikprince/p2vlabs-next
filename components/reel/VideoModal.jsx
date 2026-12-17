@@ -1,7 +1,7 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import useLockScroll from '../ui/useLockScroll.js'
+import useMediaDialog from '../ui/useMediaDialog.js'
 import Icon from '../ui/Icon.jsx'
 import Tag from '../ui/Tag.jsx'
 
@@ -18,7 +18,8 @@ const SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2]
  * is the brightest thing on screen. Only the info panel below it is white.
  */
 export default function VideoModal({ item, onClose }) {
-  useLockScroll()
+  const dialog = useMediaDialog()
+  const [failed,setFailed] = useState(false)
   const videoRef  = useRef(null)
   const hideTimer = useRef(null)
   const [playing,   setPlaying]   = useState(false)
@@ -136,7 +137,7 @@ export default function VideoModal({ item, onClose }) {
    visible way out of the modal. Escaping main is the fix; z-100 then clears
    the fixed chrome for real. */
   return createPortal(
-    <div
+    <div ref={dialog} role="dialog" aria-modal="true" aria-label={item.title}
       className="fixed inset-0 z-[100] flex items-center justify-center p-3 md:p-8 bg-amp-ink-pill/35 backdrop-blur-xl"
       onClick={onClose}
     >
@@ -185,9 +186,10 @@ export default function VideoModal({ item, onClose }) {
           className="relative bg-amp-ink-pill select-none"
           style={{ paddingBottom: item.orientation === 'portrait' ? '177.78%' : '56.25%' }}
           onMouseMove={resetHide}
+          onFocusCapture={()=>setCtrlShow(true)}
           onMouseLeave={() => { if (playing) setCtrlShow(false) }}
         >
-          <video
+          <video playsInline onError={()=>{setFailed(true);setPlaying(false)}}
             ref={videoRef}
             src={item.videoUrl}
             poster={item.thumbnailUrl}
@@ -196,7 +198,8 @@ export default function VideoModal({ item, onClose }) {
             onClick={togglePlay}
           />
 
-          {!playing && (
+          {failed && <div className="film-failure" role="alert">This film could not load.<button onClick={()=>{setFailed(false);videoRef.current.load()}}>Retry</button></div>}
+          {!failed && !playing && (
             <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div className="w-16 h-16 rounded-full border-2 border-white/60 flex items-center justify-center bg-amp-ink-pill/30">
                 <Icon n="play" s={26} c="white" style={{ marginLeft: '4px', opacity: 0.9 }} />

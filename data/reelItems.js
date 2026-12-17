@@ -63,7 +63,7 @@ export const VIDEO_ITEMS = [
     id: 'v6', category: 'video', subcategory: 'Travel',
     title: 'Munroe Island', client: 'P2V Labs',
     description: "Backwater mornings and canoe trails through Munroe Island - a slow, cinematic drift through Kerala's quietest corner.",
-    videoUrl:     SB_PUBLIC('reel/videos/munroe.mp4'),
+    videoUrl:     '/growth-lab/munroe.mp4',
     thumbnailUrl: SB_PUBLIC('reel/thumbnails/munroe.png'),
     orientation: 'landscape', duration: '', fileSize: '',
     tags: ['Travel', 'Kerala', 'Cinematic'],

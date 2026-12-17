@@ -1,6 +1,7 @@
 import {Pages} from '../../components/layout/Deck'
 import VlogCard from '../../components/vlog/VlogCard.jsx'
-import DroppingSoon from '../../components/blog/DroppingSoon.jsx'
+import ReelClient from '../../components/reel/ReelClient'
+import {loadReelItems} from '../../lib/reel'
 import { getPublishedVlogPosts } from '../../lib/cms.js'
 import { breadcrumbsJsonLd, buildPageMetadata } from '../../lib/seo.js'
 
@@ -14,9 +15,9 @@ export const revalidate = 60
 
 export async function generateMetadata() {
   return buildPageMetadata({
-    title: 'The Reel Diary',
+    title: 'Studio Films & Brand Videos',
     description:
-      'Behind-the-scenes films, director cuts, and founder commentary from P2V Labs.',
+      'Watch selected brand films, product videos and social reels from the P2V Labs production team.',
     path: '/vlog',
   })
 }
@@ -25,14 +26,15 @@ export default async function VlogIndex() {
   const posts = await getPublishedVlogPosts()
 
   if (!posts.length) {
+    const {videos}=await loadReelItems()
     return (
-      <div className="shelf">
+      <>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
         />
-        <DroppingSoon kind="vlog" />
-      </div>
+        <ReelClient films videoItems={videos} photoItems={[]} />
+      </>
     )
   }
 

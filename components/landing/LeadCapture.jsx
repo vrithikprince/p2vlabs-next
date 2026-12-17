@@ -174,8 +174,8 @@ export default function LeadCapture() {
          with no country is guesswork once there is any non-IN traffic. */
       phone: fullPhone,
       message,
-      source: 'homepage-lead-capture',
-    })
+      source: 'contact-callback',
+    }).catch(()=>({error:'We could not confirm your request. Check your connection or email us.'}))
     setSubmitting(false)
 
     if (result?.ok) {

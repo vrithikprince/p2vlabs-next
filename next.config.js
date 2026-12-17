@@ -38,6 +38,7 @@ const nextConfig = {
 
   async redirects() {
     return [
+      { source: '/og-image.jpg', destination: '/growth-lab/share.png', permanent: false },
       { source: '/portal',          destination: 'https://clients.p2vlabs.in/login',  permanent: true },
       { source: '/portal/:path*',   destination: 'https://clients.p2vlabs.in/:path*', permanent: true },
       { source: '/login',           destination: 'https://clients.p2vlabs.in/login',  permanent: true },

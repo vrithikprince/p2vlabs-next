@@ -37,16 +37,16 @@ personal brands, mostly across Gujarat and India.
 
 ## What we do
 
-Content production
-- Brand films, product launches and founder narratives
-- Product, editorial and food photography
-- Social content: Instagram Reels, YouTube Shorts, LinkedIn video
-- Brand visual systems and pitch decks
-
 Search and web
 - Website builds with technical SEO and structured data from ${inr(SEARCH_PACKAGES[0].price)}
 - Ongoing search and AI visibility work from ${inr(SEARCH_PACKAGES[1].price)} per month
 - GenAI workflow automation, scoped per engagement
+
+Content production engine
+- Brand films, product launches and founder narratives
+- Product, editorial and food photography
+- Social content: Instagram Reels, YouTube Shorts, LinkedIn video
+- Brand visual systems and pitch decks
 
 ## Pricing
 
@@ -64,9 +64,10 @@ with scope. The authoritative list is ${SITE_URL}/packages.
 - ${SITE_URL}/services - SEO, AI visibility and web services
 - ${SITE_URL}/production - content production
 - ${SITE_URL}/agency-partners - white-label agency delivery
-- ${SITE_URL}/ - what we do, with worked examples
+- ${SITE_URL}/ - SEO, AEO and online growth
 - ${SITE_URL}/packages - full pricing for every service
 - ${SITE_URL}/reel - portfolio of video and photography work
+- ${SITE_URL}/vlog - studio films
 - ${SITE_URL}/blog - articles on content, search and AI visibility
 - ${SITE_URL}/about - who we are
 - ${SITE_URL}/contact - enquiries

@@ -6,9 +6,9 @@ export const revalidate = 3600
 
 export async function generateMetadata() {
   return buildPageMetadata({
-    title: 'Services - Content, Websites & Search Visibility',
+    title: 'SEO, AEO & Online Growth Services',
     description:
-      'What P2V Labs does, in Ahmedabad and across India: video production, product and food photography, social content, website development, SEO, AI search visibility and GenAI automation.',
+      'Explore SEO, AI search visibility, website development and automation for business growth. Our Ahmedabad team also produces photography, video and social content.',
     path: '/services',
   })
 }

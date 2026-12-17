@@ -30,7 +30,7 @@ export default function PostCTA({ kind = 'blog', slug, title }) {
 
   return (
     <>
-      <aside className="font-plex px-5 md:px-10 mt-16 md:mt-20 max-w-3xl mx-auto">
+      <aside className="post-invite font-plex px-5 md:px-10 mt-16 md:mt-20 max-w-3xl mx-auto">
         <div className="rounded-[16px] border border-amp-hairline bg-amp-surface p-7 md:p-10">
 
           <p className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-amp-caption mb-4">
@@ -41,8 +41,8 @@ export default function PostCTA({ kind = 'blog', slug, title }) {
           {/* Second sentence used to sit in brand red; amp headings stay
               monochrome, so the sentence break carries the emphasis. */}
           <h2 className="font-plex text-2xl md:text-3xl font-semibold text-black leading-tight tracking-[-0.01em] mb-5">
-            Got a project in mind?{' '}
-            <em className="not-italic text-black">We'd love to hear about it.</em>
+            What do you want to grow?{' '}
+            <em className="not-italic text-black">Tell us about your goals.</em>
           </h2>
 
           <p className="text-amp-body leading-relaxed mb-7 max-w-lg">

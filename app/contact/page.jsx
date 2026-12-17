@@ -8,9 +8,9 @@ export const revalidate = false
 
 export async function generateMetadata() {
   return buildPageMetadata({
-    title: 'Contact P2V Labs',
+    title: 'Contact our team',
     description:
-      'Get in touch with P2V Labs - a content and search visibility studio in Ahmedabad. Send a project brief, WhatsApp us, or drop an email. We reply within 24 hours.',
+      'Get in touch with P2V Labs - an SEO, AEO and online growth agency in Ahmedabad. Send a project brief, WhatsApp us, or drop an email. We reply within 24 hours.',
     path: '/contact',
   })
 }

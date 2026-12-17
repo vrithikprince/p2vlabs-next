@@ -44,8 +44,8 @@ export const revalidate = false
 
 const PROCESS = [
   { n: '01', title: 'Brief',   detail: 'A short call (or WhatsApp) to align on scope, deliverables, and timelines.' },
-  { n: '02', title: 'Shoot',   detail: 'Production day at your venue - set up, capture, on-the-spot review. Tight, fast, deliberate.' },
-  { n: '03', title: 'Deliver', detail: 'Edited files in 5-7 working days. Two rounds of revisions within the scope.' },
+  { n: '02', title: 'Agree on scope', detail: 'Choose the pages, campaigns or shoots to include. Confirm the budget, milestones and approval process.' },
+  { n: '03', title: 'Review delivery', detail: 'Review changes, results or creative drafts with the team and agree on the next priorities.' },
 ]
 
 export async function generateMetadata() {
@@ -54,15 +54,13 @@ export async function generateMetadata() {
      partial one here shipped the commercial page with no share card at all.
      The helper spreads the defaults. */
   return buildPageMetadata({
-    title: 'Packages & Pricing - P2V Labs Ahmedabad',
+    title: 'SEO, Website & Production Pricing',
     /* Figures interpolated from lib/pricing.mjs rather than typed out, so the
        search snippet can never quote a price the page no longer charges.
        Concrete numbers here are deliberate: they are what AI answers repeat
        back when someone asks what an agency in Ahmedabad costs. */
     description:
-      `Transparent starting prices from P2V Labs, Ahmedabad. Monthly content plans from ${inr(minPriceOf(MONTHLY_PLANS))}, ` +
-      `website builds with SEO and AEO from ${inr(SEARCH_PACKAGES[0].price)}, search and AI visibility retainers from ${inr(SEARCH_PACKAGES[1].price)}, ` +
-      `and one-off shoots from ${inr(minPriceOf(PROJECT_PACKAGES))}.`,
+      `SEO and AEO retainers from ${inr(SEARCH_PACKAGES[1].price)} a month. Compare website builds, automation, monthly content plans and one-off shoots in Ahmedabad.`,
     path: '/packages',
   })
 }
@@ -106,10 +104,10 @@ const buildOffersJsonLd = () => ({
 export default function PackagesPage(){
  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(buildOffersJsonLd())}}/>
  <Deck kicker="Pricing" title="Pick a plan." art="star" labels={['Search','Monthly','Projects','Process']}>
- { [SEARCH_PACKAGES,MONTHLY_PLANS,PROJECT_PACKAGES].map((plans,i)=><Pages key={i} per={1}>{plans.map(pkg=>
- <div className="copy" key={pkg.title}><h3>{pkg.category}</h3><h2>{pkg.title}</h2><p>{pkg.blurb}</p>
+ { [SEARCH_PACKAGES,MONTHLY_PLANS,PROJECT_PACKAGES].map((plans,i)=><Pages key={i} per={2}>{plans.map(pkg=>
+ <div className="copy plan" key={pkg.title}><h3>{pkg.category}</h3><h2>{pkg.title}</h2>
  <strong>{pkg.price===null?'Custom quote':inr(pkg.price)} {pkg.cadence}</strong>
- <details className="inclusions"><summary>What’s included</summary><ul>{pkg.bullets.map(b=><li key={b}>{b}</li>)}</ul></details><p>Best for {pkg.bestFor}</p>
+ <details className="inclusions"><summary>What’s included</summary><p>{pkg.blurb}</p><ul>{pkg.bullets.map(b=><li key={b}>{b}</li>)}</ul><p>Best for {pkg.bestFor}</p></details>
  <a href={waLink(pkg.wa)}>Discuss this package ↗</a></div>)}</Pages>)}
  <div className="copy">{PROCESS.map(s=><div key={s.n}><h3>{s.n} · {s.title}</h3><p>{s.detail}</p></div>)}</div>
  </Deck></>

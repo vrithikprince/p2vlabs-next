@@ -1,26 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!--
-    Favicon source. After editing, regenerate the rasters by installing sharp
-    and png-to-ico (with the npm no-save flag) and running
-    scripts/gen-favicons.mjs. Note: no double hyphens anywhere in this
-    comment - librsvg rejects them and the render fails with a parse error.
-
-    Near-black tile with a violet "2", echoing the loader and the nav logo
-    rather than the old red/cream serif mark. Dark tile (not white) because a
-    white favicon vanishes into a light browser tab strip; #1a1f23 is the same
-    ink the primary CTAs use, so the tab reads as the same brand object.
-
-    Text uses a plain sans stack, not IBM Plex: this is rasterised by librsvg
-    from whatever fonts the machine has, and Plex is a webfont that will not be
-    present. Across three glyphs at 16-32px that difference is not perceptible;
-    weight and spacing are what carry.
-  -->
-  <rect width="512" height="512" rx="112" fill="#1a1f23"/>
-  <text
-    x="256" y="332"
-    font-family="'Segoe UI', Arial, Helvetica, sans-serif"
-    font-size="208" font-weight="600"
-    text-anchor="middle" letter-spacing="-6">
-    <tspan fill="#ffffff">P</tspan><tspan fill="#a273ff">2</tspan><tspan fill="#ffffff">V</tspan>
-  </text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-12 -6 88 88"><rect x="-12" y="-6" width="88" height="88" rx="16" fill="#101633"/>
+<path fill="#fff" stroke="#fff" stroke-width="9" stroke-linejoin="round" d="M25 16v16L7 63q-2 7 7 7h36q9 0 7-7L39 32V16Z"/>
+<path fill="#c5efff" stroke="#101129" stroke-width="5" stroke-linejoin="round" d="M25 16v16L7 63q-2 7 7 7h36q9 0 7-7L39 32V16Z"/>
+<path fill="#2444ff" d="M20 47q7-5 13 0t12 0l10 17q1 4-5 4H14q-6 0-5-4Z"/>
+<path stroke="#101129" stroke-linecap="round" stroke-width="6" d="M22 16h20"/>
+<path fill="#ceff35" d="M17 58h7v7h-7zm8-8h7v7h-7zm9 9h6v6h-6z"/>
+<path fill="#355cff" d="M21 4h7v7h-7zm10 2h5v5h-5zm7-6h5v5h-5z"/></svg>

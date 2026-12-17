@@ -7,6 +7,7 @@ import './lab.css'
 import './studio.css'
 import './solar.css'
 import './journal.css'
+import './refine.css'
 
 export const metadata = {
   /* metadataBase is the canonical host. Every relative URL in this
@@ -52,9 +53,9 @@ export const metadata = {
     siteName: SITE_NAME,
     title: 'P2V Labs | SEO, AEO & Online Growth Agency in Ahmedabad',
     description:
-      'Content, websites and search visibility for brands across Gujarat - built to be found on Google and cited by AI.',
+      'Grow organic traffic and enquiries with SEO, answer engine optimization, websites and content production from Ahmedabad.',
     images: [{
-      url: '/og-image.jpg',    /* resolved → https://p2vlabs.in/og-image.jpg */
+      url: '/growth-lab/share.png',    /* resolved → https://p2vlabs.in/growth-lab/share.png */
       width: 1200,
       height: 630,
       alt: 'P2V Labs | SEO, AEO & Online Growth Agency in Ahmedabad',
@@ -63,8 +64,8 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'P2V Labs | SEO, AEO & Online Growth Agency in Ahmedabad',
-    description: 'Content, websites and search visibility. Ahmedabad.',
-    images: ['/og-image.jpg'],
+    description: 'SEO, AEO and online growth in Ahmedabad.',
+    images: ['/growth-lab/share.png'],
   },
   robots: {
     index: true,
@@ -78,17 +79,6 @@ export const metadata = {
     },
   },
   icons: {
-    /* Near-black tile, white "P2V" with a violet "2" - the same mark the
-     * loader resolves into and the nav logo shows, so the tab matches the
-     * site. Dark rather than white because a white tile disappears into a
-     * light browser tab strip.
-     *
-     * favicon.ico (16+32+48) is the legacy + Google fallback at the root
-     * path; icon.png (512) is the PWA/raster source; the SVG is the crisp
-     * vector for modern browsers. The 16px entry is drawn from a SEPARATE
-     * source (icons/icon-16.svg, a two glyph "P2") because the full three
-     * glyph mark is unreadable at that size - see gen-favicons.mjs.
-     * Regenerate all of them with: node scripts/gen-favicons.mjs */
     icon: [
       { url: '/favicon.ico',        sizes: '16x16 32x32 48x48' },
       { url: '/icon.png',           type: 'image/png', sizes: '512x512' },

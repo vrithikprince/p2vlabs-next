@@ -1,7 +1,7 @@
 'use client'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import useLockScroll from '../ui/useLockScroll.js'
+import useMediaDialog from '../ui/useMediaDialog.js'
 import Icon from '../ui/Icon.jsx'
 import Tag from '../ui/Tag.jsx'
 
@@ -17,8 +17,18 @@ import Tag from '../ui/Tag.jsx'
  * one white area. Violet is the single accent, matching VideoModal.
  */
 export default function PhotoLightbox({ items, index, onClose, onChange }) {
-  useLockScroll()
+  const dialog = useMediaDialog()
   const item = items[index]
+  const swipe = useRef(null)
+  function finishSwipe(event) {
+    const start = swipe.current
+    swipe.current = null
+    if (!start || event.touches.length) return
+    const end = event.changedTouches[0]
+    const dx = end.clientX - start.clientX
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(end.clientY - start.clientY) * 1.5) return
+    onChange(Math.max(0, Math.min(items.length - 1, index - Math.sign(dx))))
+  }
 
   useEffect(() => {
     const h = (e) => {
@@ -44,7 +54,7 @@ export default function PhotoLightbox({ items, index, onClose, onChange }) {
    visible way out of the modal. Escaping main is the fix; z-100 then clears
    the fixed chrome for real. */
   return createPortal(
-    <div className="fixed inset-0 z-[100] bg-amp-ink-pill/35 backdrop-blur-xl flex flex-col md:flex-row">
+    <div ref={dialog} role="dialog" aria-modal="true" aria-label={item.title} className="fixed inset-0 z-[100] bg-amp-ink-pill/35 backdrop-blur-xl flex flex-col md:flex-row">
       {/* Floating close - top-right of the viewport, above everything. */}
       <button
         onClick={onClose}
@@ -71,6 +81,9 @@ export default function PhotoLightbox({ items, index, onClose, onChange }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           key={item.id}
+          onTouchStart={e=>{swipe.current=e.touches.length===1?e.touches[0]:null}}
+          onTouchEnd={finishSwipe}
+          onTouchCancel={()=>{swipe.current=null}}
           src={item.imageUrl}
           alt={item.title}
           className="max-w-full object-contain shadow-2xl"

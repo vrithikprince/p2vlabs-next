@@ -1,5 +1,5 @@
 import Journal from '../../components/blog/Journal'
-import DroppingSoon from '../../components/blog/DroppingSoon.jsx'
+
 import { getPublishedBlogPosts } from '../../lib/cms.js'
 import { breadcrumbsJsonLd, buildPageMetadata } from '../../lib/seo.js'
 
@@ -20,9 +20,9 @@ export const revalidate = 60
 
 export async function generateMetadata() {
   return buildPageMetadata({
-    title: 'AEO, SEO & Creative Business Guides - The Journal',
+    title: 'SEO, AEO & Online Growth Guides',
     description:
-      'Practical AEO, SEO, website and content guides for Indian and international businesses, from the Ahmedabad-based P2V Labs studio.',
+      'Practical AEO, SEO, website and content guides for Indian and international businesses, from the P2V Labs team in Ahmedabad.',
     path: '/blog',
   })
 }
@@ -37,7 +37,7 @@ export default async function BlogIndex() {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbs) }}
         />
-        <DroppingSoon kind="blog" />
+        <div className="lab-empty"><img src="/growth-lab/folder.svg" alt=""/><h1>Field notes.</h1><p>Articles are currently unavailable.</p><a href="/services">Explore services &nearr;</a></div>
       </div>
     )
   }
