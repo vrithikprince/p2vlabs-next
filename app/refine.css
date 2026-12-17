@@ -12,8 +12,24 @@
 .lab-pages .turn{flex-shrink:0}
 .lab-pages .turn button{min-height:42px}
 .lab-pages .turn span{min-width:5em;text-align:center}
-.profile-art{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.profile-sticker{width:min(54%,26svh,226px);margin-right:2%;transform:rotate(4deg);filter:drop-shadow(2px 4px 0 #08091840)}
+.tray:has(.profile){container-type:inline-size}
+.copy.profile{max-width:none;display:grid;grid-template-columns:54% 46%;align-items:center;row-gap:12px;padding:6px}
+.profile .profile-art{display:flex;align-items:center;gap:20px}
+.profile .profile-art h3,.profile p{margin:0}
+.profile h2,.profile p{grid-column:1;text-wrap:balance}
+.profile h2{font-size:clamp(25px,6.5cqw,48px);line-height:1.02}
+.profile p{font-size:clamp(16px,2.9cqw,21px);line-height:1.35}
+.profile-sticker,.profile-icon{grid-column:2;grid-row:1/4;justify-self:center;width:min(97%,44svh);transform:rotate(4deg);filter:drop-shadow(2px 4px 0 #08091840)}
+.profile-icon{width:min(82%,32svh)}
+@container (max-width:500px){
+  .copy.profile{grid-template-columns:40% 60%;row-gap:8px}
+  .profile .profile-art{flex-direction:column;align-items:flex-start;gap:14px}
+  .profile-sticker,.profile-icon{grid-row:1;width:min(98%,27svh)}
+  .profile-icon{width:min(85%,21svh)}
+  .profile h2,.profile p{grid-column:1/-1}
+  .profile h2{font-size:clamp(21px,8cqw,34px)}
+  .profile .profile-art h3{font-size:12px}
+}
 .profile-sticker img{display:block;width:100%;height:auto}
 .profile-sticker img+img{position:relative;margin:-10% auto 0;width:97%;transform:rotate(-5deg)}
 .profile-art>span{display:grid;place-items:center;background:var(--lime);color:var(--ink);border-radius:50%;width:clamp(58px,11vh,104px);aspect-ratio:1;font:900 clamp(25px,5vh,44px) Arial;letter-spacing:-.08em;border:2px solid;box-shadow:4px 4px var(--ink);rotate:-8deg}
