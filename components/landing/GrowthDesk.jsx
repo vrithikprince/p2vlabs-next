@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 
+import FilmClub from './FilmClub'
 import SolarOrbit from './SolarOrbit'
 import PixelField from './PixelField'
 // Relative to the camera, the largest sticker. Preserve the ratios at every breakpoint.
@@ -83,7 +84,7 @@ function play(){
  return ()=>{document.removeEventListener('keydown',escape);finish();skip.onclick=replay.onclick=null}
  },[])
  return <section className="desk" ref={root}>
- <PixelField/><SolarOrbit/>
+ <PixelField/><SolarOrbit/><FilmClub/>
  <div className="centre">
  <button id="mix" aria-label="Assemble a pixel flask" title="Mix the pixels"><svg id="logo" viewBox="-5 -32 519 141" role="img" aria-label="P2V Labs" fill="currentColor">
 <defs>

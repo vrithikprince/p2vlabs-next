@@ -1,0 +1,82 @@
+.desk:is(.playing,.mixing) .film-shot{display:none}
+.desk .film-shot{
+ position:absolute;left:var(--fx);top:var(--fy);width:min(var(--fw),22dvh,240px);
+ translate:-50% -50%;rotate:var(--tilt);transition:rotate .25s,scale .25s;z-index:2;
+ container-type:inline-size;padding:0
+}
+.shot-payal{--fx:9%;--fy:28%;--fw:13vw;--tilt:-9deg}
+.shot-vrithik{--fx:91%;--fy:46%;--fw:13vw;--tilt:8deg}
+.shot-palash{--fx:32%;--fy:71%;--fw:13.5vw;--tilt:6deg}
+.shot-taj{--fx:67%;--fy:22%;--fw:10vw;--tilt:-7deg}
+.shot-food{--fx:7%;--fy:54%;--fw:9vw;--tilt:6deg}
+.shot-pizza{--fx:91%;--fy:78%;--fw:9vw;--tilt:-12deg}
+.desk .still{
+ background:#fffcf0;display:block;padding:4cqw 4cqw 12cqw;border-radius:3cqw;
+ box-shadow:0 0 0 1px #10112940,1px 3px 0 #101129,0 9px 16px #10112940;
+ position:relative;animation:still-sway 5s ease-in-out infinite alternate
+}
+.still:is(.palash,.food,.taj){animation-delay:-4s}
+.still svg,.still img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:1cqw}
+.still svg{background:url(/growth-lab/cast/bursts.webp) no-repeat;background-size:300% 100%}
+.still>span{position:absolute;bottom:3%;left:50%;translate:-50% 0;rotate:-4deg;color:white;
+ background:#193bfa;padding:4cqw 5cqw;font:italic 1000 max(8px,9cqw)/.94 Arial,sans-serif;letter-spacing:-.045em;
+ box-shadow:2px 2px #101129;width:max-content;max-width:105%;text-transform:uppercase;text-wrap:balance}
+.still:is(.payal,.pizza)>span{background:#ceff35;color:#101129}
+.still:is(.vrithik,.food)>span{background:#101129;color:#fff6ab}
+.still:is(.food,.pizza,.taj):before{content:'';position:absolute;width:44%;height:12%;left:28%;top:-5%;rotate:-8deg;background:repeating-linear-gradient(115deg,#ffffff35 0 4px,transparent 4px 8px),#ffda45cb}
+@keyframes still-sway{from{transform:translateY(-3px) rotate(-1deg)}to{transform:translateY(3px) rotate(1deg)}}
+.desk .orbit.second:focus-within{z-index:3}
+.desk .fact-card{z-index:5}
+.desk .film-shot:is(:hover,:focus-visible){scale:1.12;rotate:0deg;z-index:3}
+.film-shot:is(:hover,:focus-visible) .still{animation-play-state:paused}
+@media(orientation:landscape){
+ .desk #objects .object:nth-child(n){--sticker-unit:min(14vw,18dvh,216px)}
+ .desk #objects .object:nth-child(1){left:23%;top:37%}
+ .desk #objects .object:nth-child(2){left:49%;top:21%}
+ .desk #objects .object:nth-child(3){left:81%;top:22%}
+ .desk #objects .object:nth-child(4){left:17%;top:73%}
+ .desk #objects .object:nth-child(5){left:50%;top:76%}
+ .desk #objects .object:nth-child(6){left:77%;top:67%}
+ .desk #objects .object:nth-child(7){left:27%;top:17%}
+ .desk #objects .object:nth-child(8){left:75%;top:40%}
+ .desk #objects .object:nth-child(9){left:23%;top:55%}
+ .desk #objects .object:nth-child(10){left:65%;top:81%}
+}
+@media(orientation:portrait){
+ .desk .film-shot{width:min(23vw,12dvh);top:20%}
+ .shot-payal{--fx:17%}
+ .shot-palash{--fx:50%}
+ .shot-vrithik{--fx:83%}
+ .desk :is(.shot-taj,.shot-food,.shot-pizza){width:min(17vw,8.2dvh);top:77%}
+ .shot-food{--fx:18%}
+ .shot-taj{--fx:50%}
+ .shot-pizza{--fx:82%}
+ .desk #objects .object:nth-child(n){--sticker-unit:min(17vw,8.2dvh);top:32%}
+ .desk #objects .object:nth-child(n+4){top:64%}
+ .desk #objects .object:nth-child(7),.desk #objects .object:nth-child(8){top:40%}
+ .desk #objects .object:nth-child(9),.desk #objects .object:nth-child(10){top:54%}
+ .desk .orbit-controls{bottom:12%}
+ .desk #objects .object span{font-size:clamp(9px,2.4vw,13px);padding:2px 4px;bottom:-7px}
+ .desk #objects .object:nth-child(n+4):nth-child(-n+6){top:63%}
+ .desk .film-shot .still>span{font-size:clamp(8px,10cqw,13px)}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .desk #objects .object:nth-child(2){left:40%;top:24%}
+ .desk #objects .object:nth-child(5){left:59%;top:72%}
+ .desk .shot-taj{top:29%;width:min(9vw,17vh)}
+ .desk #objects .object span{bottom:-4px;padding:2px 4px;font-size:9px}
+ .desk .shot-payal{top:34%}
+ .desk .shot-food{top:61%;width:14vh}
+}
+@media(prefers-reduced-motion:reduce){.desk .still{animation:none}.desk .film-shot{transition:none}}
+.film-club{margin:auto;background:var(--surface);color:var(--fg);border:2px solid;border-radius:24px;max-height:94dvh;width:min(92vw,440px);padding:0}
+.film-club::backdrop{background:#060d29c9;backdrop-filter:blur(7px)}
+.film-club>div{padding:20px;text-align:center;touch-action:pan-y}
+.film-club small,.film-nav b{font:bold 13px monospace;letter-spacing:.08em}
+.film-photo{margin:18px auto 14px;max-height:51dvh;max-width:100%;width:auto;border-radius:10px}
+.film-club h2{font:900 clamp(22px,5vw,31px)/1.1 Arial;letter-spacing:-.05em}
+.film-club p{margin:8px auto 16px;line-height:1.35;text-wrap:balance}
+.film-nav{display:flex;align-items:center;justify-content:center;gap:18px}
+.desk .film-club button{width:44px;height:44px;border:1px solid;border-radius:50%;font-size:22px}
+.desk .film-club button:hover,.desk .film-close{background:var(--lime);color:var(--ink)}
+.film-close{position:absolute;right:8px;top:8px}
