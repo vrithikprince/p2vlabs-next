@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 316 138" fill="none">
+  <title>Hum Bhi Kar Lenge</title>
+  <defs>
+    <path id="top" d="M5 1L2 35M29 0L25 34M0 20L32 14 M43 3Q34 42 49 35Q62 29 65 3 M74 34L77 2L87 25L104 0L101 36 M130 5L127 35M124 5C158 -5 159 10 134 17C160 12 158 33 125 35 M166 2L162 35M190 0L186 35M160 20L190 14 M204 3L201 33"/>
+    <path id="bottom" d="M4 0L1 35M28 -2L5 18L30 39 M36 35L53 1L60 35M38 25L63 21 M72 35L75 4M71 5C103 -5 101 14 77 18L98 36 M119 1L116 34L137 30 M167 1L148 5L144 35L165 32M144 20L162 17 M176 35L180 2L196 34L201 0 M230 5C206 -6 199 48 227 31L231 18L218 21 M264 1L244 5L241 35L263 31M240 20L258 16"/>
+    <g id="words" transform="translate(29 24) skewX(-12)">
+      <use href="#top" x="30"/>
+      <use href="#bottom" y="47"/>
+    </g>
+  </defs>
+  <g transform="rotate(-4 154 60)" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M26 65L259 21L235 54L291 55L259 91L24 97L51 72Z" fill="#2346fa" stroke="white" stroke-width="12"/>
+    <use href="#words" stroke="white" stroke-width="23"/>
+    <use href="#words" y="3" stroke="#101129" stroke-width="17"/>
+    <use href="#words" stroke="#2346fa" stroke-width="15"/>
+    <g transform="translate(29 24) skewX(-12)" stroke-width="8">
+      <use href="#top" x="30" stroke="white"/>
+      <use href="#bottom" y="47" stroke="#c5ff39"/>
+    </g>
+    <path d="M54 104Q152 96 257 103L119 108" fill="#2346fa" stroke="#2346fa" stroke-width="4"/>
+    <path d="M23 31L34 42M15 46L28 49M269 39L284 30M273 47L292 44" stroke="#2346fa" stroke-width="6"/>
+  </g>
+</svg>

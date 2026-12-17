@@ -12,7 +12,11 @@
 .lab-pages .turn{flex-shrink:0}
 .lab-pages .turn button{min-height:42px}
 .lab-pages .turn span{min-width:5em;text-align:center}
-.profile>span{display:grid;place-items:center;background:var(--lime);color:var(--ink);border-radius:50%;width:clamp(58px,11vh,104px);aspect-ratio:1;font:900 clamp(25px,5vh,44px) Arial;letter-spacing:-.08em;border:2px solid;box-shadow:4px 4px var(--ink);rotate:-8deg}
+.profile-art{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.profile-sticker{width:min(54%,26svh,226px);margin-right:2%;transform:rotate(4deg);filter:drop-shadow(2px 4px 0 #08091840)}
+.profile-sticker img{display:block;width:100%;height:auto}
+.profile-sticker img+img{position:relative;margin:-10% auto 0;width:97%;transform:rotate(-5deg)}
+.profile-art>span{display:grid;place-items:center;background:var(--lime);color:var(--ink);border-radius:50%;width:clamp(58px,11vh,104px);aspect-ratio:1;font:900 clamp(25px,5vh,44px) Arial;letter-spacing:-.08em;border:2px solid;box-shadow:4px 4px var(--ink);rotate:-8deg}
 .lab-pages[data-route=packages] .tray{gap:14px}
 .lab-pages[data-route=packages] .tray>div:not([hidden]){margin-block:0;display:flex}
 .plan{border:1px solid var(--line);border-radius:18px;padding:clamp(12px,1.1vw,22px);width:100%;margin:0;display:flex;flex-direction:column}
