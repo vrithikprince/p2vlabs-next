@@ -31,7 +31,7 @@ export async function GET() {
 > SEO, AEO and online growth agency in Ahmedabad, Gujarat, India.
 > We build websites and produce editorial, video and photography content.
 
-${SITE_NAME} is run by Vrithik Prince and Payal Chetwani. We work with
+${SITE_NAME} was founded by Vrithik Prince, Palash Karamchandani and Payal Chetwani. We work with
 restaurants, D2C brands, automotive and retail businesses, and founder-led
 personal brands, mostly across Gujarat and India.
 

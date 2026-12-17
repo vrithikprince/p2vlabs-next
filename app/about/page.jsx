@@ -8,7 +8,7 @@ export async function generateMetadata() {
   return buildPageMetadata({
     title: 'About P2V Labs',
     description:
-      'Meet the team behind P2V Labs - Vrithik Prince and Payal Chetwani. A content and search visibility studio in Ahmedabad combining production craft with the technical work that gets it found.',
+      'Meet the team behind P2V Labs - Vrithik Prince, Palash Karamchandani and Payal Chetwani. A content and search visibility studio in Ahmedabad combining production craft with the technical work that gets it found.',
     path: '/about',
   })
 }

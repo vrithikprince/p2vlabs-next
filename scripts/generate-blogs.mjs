@@ -270,7 +270,7 @@ PRIMARY SEO KEYWORDS to weave in NATURALLY (not stuffed): ${t.primaryKeywords.jo
 
 P2V LABS CONTEXT (you must respect these facts):
 - Visual content agency based in Ahmedabad, Gujarat, India.
-- Founders: Vrithik Prince, Payal Chetwani.
+- Founders: Vrithik Prince, Palash Karamchandani, Payal Chetwani.
 - Services: brand films, social reels, food/product photography, monthly retainers, brand visual systems.
 - 150+ restaurant shoots, 5M+ views across client reels, 90%+ retainer renewal rate.
 - Studio aesthetic is editorial, restrained - think Loewe/A24, not Times Square neon.
