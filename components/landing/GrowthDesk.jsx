@@ -2,6 +2,7 @@
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 
+import PipAudit from './PipAudit'
 import SolarOrbit from './SolarOrbit'
 import PixelField from './PixelField'
 // Relative to the camera, the largest sticker. Preserve the ratios at every breakpoint.
@@ -118,5 +119,6 @@ function play(){
  <img src={'/growth-lab/'+asset+'.svg'} alt="" width="514" height="514"/><span>{label} ↗</span></Link>)}</div>
  <nav aria-label="Explore"><Link href="/reel">Work</Link><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/blog">Insights</Link><Link href="/contact">Let’s talk ↗</Link></nav>
  <button id="skip">Skip intro →</button>
+ <PipAudit/>
  </section>
 }

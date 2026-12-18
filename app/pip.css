@@ -1,0 +1,44 @@
+.desk.playing .pip-launch,.desk.mixing .pip-launch{display:none}
+.desk .pip-launch{position:absolute;right:2%;bottom:2.7%;z-index:5;display:grid;justify-items:end;padding:0;gap:6px}
+.pip-launch span{position:relative;background:#ceff35;color:#0c1130;border:2px solid;border-radius:18px 18px 4px 18px;padding:9px 14px;font:bold clamp(12px,1vw,16px)/1.12 Arial;box-shadow:2px 3px #10132e;animation:pip-pop .35s ease-out}
+.pip-launch .pip-face{width:clamp(66px,min(8vw,12dvh),125px);filter:drop-shadow(2px 4px 0 #0b1135);animation:pip-sway 3s ease-in-out infinite alternate;transform-origin:55% 95%}
+.pip-launch:hover .pip-face{scale:1.09}
+@keyframes pip-sway{to{transform:translateY(-4px) rotate(8deg)}}
+@keyframes pip-pop{from{transform:translateY(5px) scale(.95);opacity:.4}}
+@media(orientation:portrait){
+ .desk .pip-launch{bottom:max(11%,calc(env(safe-area-inset-bottom) + 72px));right:3%}
+ .desk .pip-launch span{width:26vw;max-width:148px;text-wrap:balance;font-size:clamp(10px,2.7vw,14px);padding:5px 4px}
+ .pip-launch .pip-face{width:min(14vw,7.5dvh)}
+ .desk #objects .extra:nth-child(10){left:62%;top:79%}
+ .desk #objects .object:nth-child(6){top:65%}
+}
+@media(orientation:landscape) and (max-height:600px){
+ .pip-launch .pip-face{width:12dvh}
+ .desk .pip-launch span{font-size:10px;padding:4px 7px;max-width:112px}
+ .desk #objects .object:nth-child(6){top:55%}
+}
+.desk .pip-panel{margin:auto;width:min(92vw,640px);max-height:88dvh;overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere;padding:0;background:var(--surface);color:var(--fg);border:2px solid;border-radius:26px;box-shadow:5px 7px #080b25;font:16px/1.45 Arial;text-align:left}
+.pip-panel::backdrop{background:#030821ac;backdrop-filter:blur(5px)}
+.pip-top{display:flex;align-items:center;gap:12px;position:sticky;top:0;background:var(--surface);padding:12px 5%;border-bottom:1px solid var(--line);font:bold 13px monospace;letter-spacing:.05em}
+.pip-top svg{width:48px}
+.desk .pip-top button{margin-left:auto;border:1px solid;border-radius:50%;height:38px;width:38px;font:26px/1 Arial}
+.pip-body{padding:5%}
+.pip-body h2{font:bold clamp(26px,4vw,40px)/1.06 Arial;letter-spacing:-.05em}
+.pip-body h3{font:bold 21px Arial;margin:24px 0 12px;letter-spacing:-.03em}
+.pip-body p{margin:7px 0}
+.pip-body form{margin:22px 0 14px}
+.pip-body label{font-weight:bold}
+.pip-body form div,.pip-actions,.pip-scores{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pip-body input{min-width:0;flex:1 1 170px;padding:12px 15px;background:transparent;border:1px solid;border-radius:14px;color:inherit;font:16px Arial}
+.desk .pip-body :is(button,a){padding:12px 16px;border-radius:14px;font-weight:bold;background:#2143ee;color:white}
+.desk .pip-body button:disabled{opacity:.7}
+.desk .pip-actions button{background:transparent;border:1px solid;color:inherit}
+.pip-body .pip-note,.pip-body small{font-size:13px;opacity:.85}
+.pip-body [role=alert]{border-left:4px solid #ff7829;padding-left:12px}
+.pip-scores div{flex:1;background:#ceff35;color:#10132e;font:bold clamp(12px,2.6vw,15px) Arial;padding:14px 6px;text-align:center;border-radius:15px}
+.pip-scores strong{display:block;font-size:1.75em;letter-spacing:-.04em}
+.pip-task,.pip-check,.pip-body details{border-top:1px solid var(--line);padding:12px 0;font-size:15px}
+.pip-body summary{cursor:pointer;font:bold 15px monospace;color:var(--signal);padding:5px 0}
+.pip-body details[open] summary{margin-bottom:12px}
+.pip-body .pip-check small{display:block;font-weight:bold;color:var(--signal)}
+.pip-body details:last-of-type{border-bottom:1px solid var(--line)}
