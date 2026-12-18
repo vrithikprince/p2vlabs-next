@@ -51,8 +51,12 @@ export default function ReelClient({ videoItems, photoItems, films=false }) {
     setLbOpen(true)
   }
 
+  const photoCards = filteredPhotos.map(item => (
+    <ReelCard key={item.id} variant="masonry" item={item} onClick={() => openLightbox(filteredPhotos, item)} />
+  ))
+
   return (
-    <div className="shelf">
+    <div className="shelf work-shelf">
       {videoModal && <VideoModal item={videoModal} onClose={() => setVideoModal(null)} />}
       {lbOpen && (
         <PhotoLightbox
@@ -65,8 +69,18 @@ export default function ReelClient({ videoItems, photoItems, films=false }) {
 
       <div className="shelf-head"><h1>{films ? "Studio films." : "Selected work."}</h1><a href="/contact">Start a project ↗</a></div>
  {films ? <a className="under" href="/production">Plan a shoot &nearr;</a> : <ReelFilters active={filter} onChange={setFilter}/>}
- {isEmpty?<EmptyState label="No work in this category yet."/>:
- <Pages key={filter} wide>
- {filteredVideos.map(item=><ReelCard key={'v'+item.id} variant="video" item={item} onClick={()=>setVideoModal(item)}/>)}
- {filteredPhotos.map(item=><ReelCard key={'p'+item.id} variant="masonry" item={item} onClick={()=>openLightbox(filteredPhotos,item)}/>)}
- </Pages>}</div>)}
+      {isEmpty ? (
+        <EmptyState label="No work in this category yet." />
+      ) : filter === 'Photography' ? (
+        <div className="photography-grid" role="group" aria-label="Photography">{photoCards}</div>
+      ) : (
+        <Pages key={filter} wide>
+          {filteredVideos.map(item => (
+            <ReelCard key={item.id} variant="video" item={item} onClick={() => setVideoModal(item)} />
+          ))}
+          {photoCards}
+        </Pages>
+      )}
+    </div>
+  )
+}

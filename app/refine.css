@@ -96,7 +96,33 @@
 .work-samples img{width:100%;height:clamp(120px,30vh,300px);object-fit:cover;border-radius:16px;margin-bottom:12px}
 .work-samples a:hover{color:var(--signal)}
 .lab-pages #lead-capture .lc-rise{background:transparent;border:0;box-shadow:none}
-.lab-pages .tray .group[role=button]>div.relative{width:100%;aspect-ratio:4/3!important}
+.lab-pages .tray .group[role=button]>div.relative:not(.work-media){width:100%;aspect-ratio:4/3!important}
+
+.work-shelf .work-media{
+  --work-media-height:clamp(150px,32dvh,340px);
+  width:min(100%,calc(var(--work-media-height) * var(--work-ratio)));
+  max-height:none;
+  margin-inline:auto;
+  background-color:var(--surface)!important;
+}
+.work-shelf .work-media img{object-fit:contain;transform:none}
+.work-shelf .work-media img:hover,.work-shelf .group:hover .work-media img{transform:none}
+.photography-grid{
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-content:center;
+  align-items:center;
+  gap:clamp(10px,2vw,28px);
+  width:min(100%,1060px);
+  margin-inline:auto;
+}
+.photography-grid .work-photo{margin:0}
+.photography-grid .work-media{--work-media-height:clamp(132px,35dvh,320px)}
+@media(max-width:760px){
+  .photography-grid{grid-template-columns:repeat(2,minmax(0,1fr));flex:0 0 auto}
+  .photography-grid .work-media{--work-media-height:clamp(110px,24dvh,210px)}
+}
 .lab-pages[data-route=search] .tray .lab-card img{object-fit:cover}
 .lab-pages[data-route=search] .tray .lab-card .text-black{color:var(--ink)}
 @media(max-height:680px){

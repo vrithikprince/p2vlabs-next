@@ -19,14 +19,15 @@ export default function ReelCard({ variant, ...rest }) {
 
 /* ── Video Card ── */
 function VideoCard({ item, onClick }) {
+  const ratio = item.orientation === 'portrait' ? 9 / 16 : 16 / 9
   return (
     <div className="group cursor-pointer" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick()}}} onClick={onClick}>
       {/* bg-amp-surface is the cool tile ground the thumbnail loads over -
           the old warm greige read as the cream canvas showing through.
           Kept as the token rather than its hex so it tracks the palette. */}
       <div
-        className="relative overflow-hidden rounded-[16px] border border-amp-hairline bg-amp-surface group-hover:border-amp-navy/30 transition-all"
-        style={{ aspectRatio: item.orientation === 'portrait' ? '9/16' : '16/9' }}
+        className="work-media relative overflow-hidden rounded-[16px] border border-amp-hairline bg-amp-surface group-hover:border-amp-navy/30 transition-all"
+        style={{ aspectRatio: ratio, '--work-ratio': ratio }}
       >
         {item.thumbnailUrl ? (
           <Image
@@ -94,13 +95,16 @@ function VideoCard({ item, onClick }) {
 /* ── Masonry Photo Card ── */
 function MasonryCard({ item, onClick }) {
   const isFood = item.subcategory === 'Food & Restaurant'
-  const aspectStyle = { aspectRatio: item.aspectRatio }
+  const [width, height = 1] = String(item.aspectRatio).split('/').map(Number)
+  const sourceRatio = width / height
+  const namedPortrait = /^(golden hour couple|man with fire)$/i.test(item.title.trim())
+  const ratio = namedPortrait ? 4 / 5 : Number.isFinite(sourceRatio) && sourceRatio > 0 ? sourceRatio : 3 / 2
 
   return (
-    <div className="group cursor-pointer mb-5 break-inside-avoid" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick()}}} onClick={onClick}>
+    <div className="group work-photo cursor-pointer mb-5 break-inside-avoid" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onClick()}}} onClick={onClick}>
       <div
-        className="relative overflow-hidden rounded-[16px] border border-amp-hairline group-hover:border-amp-navy/30 transition-all w-full"
-        style={{ ...aspectStyle, backgroundColor: categoryBg[item.subcategory] || '#E8E4DF' }}
+        className="work-media relative overflow-hidden rounded-[16px] border border-amp-hairline group-hover:border-amp-navy/30 transition-all w-full"
+        style={{ aspectRatio: ratio, '--work-ratio': ratio, backgroundColor: categoryBg[item.subcategory] || '#E8E4DF' }}
       >
         <Image
           src={item.imageUrl}
