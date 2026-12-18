@@ -2,9 +2,9 @@ import FounderPortrait from './FounderPortrait'
 import {Deck,Pages} from '../../components/layout/Deck'
 import FAQ from './FAQ'
 const FOUNDERS = [
-  { name: 'Vrithik Prince', id: 'vrithik',                role: 'Founder',     detail: 'The eye behind every frame (of business as well 😜)' },
-  { name: 'Palash Karamchandani',  role: 'Founder', detail: 'The one who excels at managing clients.', id: 'palash' },
   { name: 'Payal Chetwani', id: 'payal',         role: 'Co-Founder',  detail: 'Production operations, management, and the backbone of our business!' },
+  { name: 'Palash Karamchandani',  role: 'Founder', detail: 'The one who excels at managing clients.', id: 'palash' },
+  { name: 'Vrithik Prince', id: 'vrithik',                role: 'Founder',     detail: 'The eye behind every frame (of business as well 😜)' },
 ]
 
 export default function AboutSection(){
