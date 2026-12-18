@@ -39,9 +39,9 @@ test('samples only allowed pages and identifies actionable findings',async()=>{
   for(const label of ['Unique title','Index directives','Image alternatives','Structured data']) assert.equal(passed(1,label),false)
   assert.equal(r.actions[0].label,'Index directives')
 })
-test('limits site sample to five pages',async()=>{
+test('limits site sample to ten pages',async()=>{
   const r=await audit('example.com',async u=>u.pathname.endsWith('txt')?response('',404):page(Array.from({length:12},(_,i)=>'<a href="/'+i+'">Link</a>').join('')))
-  assert.equal(r.pages.length,5)
+  assert.equal(r.pages.length,10)
 })
 test('rejects forged or expired reports and checks Zoho payload without sending',async()=>{
   const report=await audit('example.com',fixture)
@@ -72,4 +72,53 @@ test('samples commercial pages and flags buyer questions separately from scores'
   assert.deepEqual(r.questions[0].paths,['/pricing'])
   assert.deepEqual(r.questions[2].paths,['/pricing'])
   assert.equal(r.questions[1].paths.length,0)
+})
+
+import {batch} from '../lib/audit/crawl.mjs'
+import {checkpoint,restore} from '../lib/audit/delivery.mjs'
+
+test('deep audits resume to 100 distinct pages with bounded signed state',async()=>{
+  const get=async u=>{
+    if(u.pathname.endsWith('txt'))return response('',404)
+    if(u.pathname.endsWith('xml'))return response('<urlset>'+Array.from({length:120},(_,i)=>'<url><loc>https://example.com/article/'+i+'</loc></url>').join('')+'</urlset>')
+    return page('<p>'+'identical content '.repeat(35)+'</p>')
+  }
+  let step=await batch('example.com',null,true,get)
+  let batches=1
+  while(step.state) {
+    const ticket=checkpoint(step.state,'test')
+    assert.equal(restore({...ticket,payload:ticket.payload+'b'},'test'),null)
+    assert.equal(restore(ticket,'wrong'),null)
+    assert.equal(restore(checkpoint({...step.state,started:0},'test'),'test'),null)
+    step=await batch(null,restore(ticket,'test'),true,get)
+    assert.ok(++batches<=12)
+  }
+  const {report}=step
+  assert.equal(report.pages.length,100)
+  assert.equal(new Set(report.pages.map(p=>p.url)).size,100)
+  assert.ok(report.plan.find(p=>p.label==='Distinct page copy'))
+  assert.equal(report.groups.length,6)
+  assert.equal(report.groups.reduce((a,g)=>a+g.total,0),report.pages.flatMap(p=>p.checks).length)
+  assert.ok(report.score>=0&&report.score<=100)
+  assert.ok(Buffer.byteLength(JSON.stringify(report))<1800000)
+})
+test('discovers nested links and sitemaps, distinguishes failures from broken links',async()=>{
+  const r=await audit('example.com',async u=>{
+    assert.equal(u.hostname,'example.com')
+    switch(u.pathname) {
+      case '/robots.txt':return response('User-agent: *\nDisallow: /skip')
+      case '/sitemap.xml':return response('<sitemapindex><sitemap><loc>https://example.com/map.xml</loc></sitemap></sitemapindex>')
+      case '/map.xml':return response('<urlset><url><loc>https://example.com/from-map</loc></url><url><loc>https://outside.example/</loc></url></urlset>')
+      case '/':return page('<a href="/about">About</a><a href="/skip">Skip</a>')
+      case '/about':return page('<a href="/lost">Missing</a><a href="/secret">Error</a>')
+      case '/from-map':return page('From sitemap')
+      case '/lost':return response('',410)
+      case '/secret':return response('',403)
+      default:throw Error('Unexpected destination')
+    }
+  })
+  assert.equal(r.pages.length,3)
+  assert.deepEqual(r.broken,[{path:'/lost',source:1,status:410}])
+  assert.equal(r.skipped.length,2)
+  assert.ok(r.plan.find(p=>p.label==='Broken internal links'))
 })

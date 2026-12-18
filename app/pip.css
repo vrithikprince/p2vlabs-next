@@ -42,3 +42,18 @@
 .pip-body details[open] summary{margin-bottom:12px}
 .pip-body .pip-check small{display:block;font-weight:bold;color:var(--signal)}
 .pip-body details:last-of-type{border-bottom:1px solid var(--line)}
+
+.desk .pip-modes{margin:0 0 24px}
+.desk .pip-modes button{flex:1;padding:16px 6px;background:transparent;color:var(--fg);border:1px solid var(--line)}
+.pip-modes small{display:block;margin-top:4px;font-size:12px}
+.desk .pip-modes button[aria-pressed=true]{background:#ceff35;color:#10132e;border-color:#10132e;box-shadow:2px 3px #10132e}
+.pip-panel progress{accent-color:var(--signal);width:100%;height:18px}
+.pip-panel .pip-total{display:flex;align-items:center;gap:20px;letter-spacing:-.04em;font-weight:700;background:#2143ee;color:white;border-radius:18px;padding:14px 18px;margin-top:22px}
+.pip-total strong{font-size:42px;line-height:1}
+.pip-total small{font-size:17px}
+.pip-panel .pip-scores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.pip-panel .pip-scores div{font-size:13px}
+.pip-panel .pip-scores strong{margin:4px 0}
+.pip-body input[type=search]{width:100%;margin-bottom:16px}
+.pip-body summary{scroll-margin-top:85px}
+@media(max-width:440px){.pip-panel .pip-scores{grid-template-columns:repeat(2,minmax(0,1fr))}}

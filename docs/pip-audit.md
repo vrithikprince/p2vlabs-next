@@ -1,6 +1,12 @@
-# Pip website audit
+# Pip Intelligence
 
 The homepage widget posts to /api/audit in the Next.js project. Use Node 22 or newer. No database migration is required. Keep credentials out of public environment variables and Git.
+
+## Set up deep audits
+
+Set AUDIT_SIGNING_SECRET in the server environment even when email is disabled. The local development server can fall back to a temporary signing key. Production without a signing key only supports single-batch instant reports.
+
+Deep audits use sequential server requests driven by an open browser tab. Each response provides a signed, compressed checkpoint with public page findings and crawl progress. The browser keeps it in session storage for resuming in that tab for 30 minutes from the start. The checkpoint is not encrypted. Closing the audit dialog allows work to continue while the homepage stays mounted. Closing the tab stops work. A durable worker is still needed for unattended processing. New deployments that rotate the signing key invalidate outstanding checkpoints.
 
 ## Enable report delivery
 
@@ -23,11 +29,11 @@ node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"
 
 ## Scope
 
-The crawler reads public HTTPS HTML over IPv4. It starts at the root, follows same-site redirects between the domain and its www variant, checks robots rules and samples four additional eligible homepage links. It prefers commercial, pricing, proof and FAQ pages. The request budget is 14 including redirects and sitemap discovery. Each response is limited to 1.5 MB. Per-request timeout is 5 seconds with a 22.5 second network budget.
+The crawler reads public HTTPS HTML over IPv4. It starts at the root, follows redirects between the domain and its www variant, checks robots rules and samples up to 10 distinct HTML pages for Instant or 100 for Deep. It reads internal links and up to three sitemap files, prioritizing commercial, pricing, proof and FAQ pages. The request budgets are 23 and 165 including redirects and robots checks. Each response is limited to 1.5 MB. Each batch checks at most ten additional destinations sequentially, with five seconds per request and a 22.5 second network deadline. Robots exclusions, site errors, timeouts or insufficient URLs may reduce coverage. Only confirmed HTTP 404 and 410 responses count as broken destinations. The source shown is the first discovery, not every referring page.
 
-Pass counts reflect individual checks across the sample. Keyword matching is English-oriented. An intentional noindex, blocked bot or missing FAQ can be appropriate. Pages rendered only in a browser, non-UTF-8 text, bot challenges and redirects can limit results. Structured data checks parse JSON-LD syntax and look for types. They do not validate all schema properties. No Google index data, actual AI citations, analytics, or field performance data is retrieved.
+The six category scores are rounded percentages of individual checks passed across the sample. Pip averages the six percentages equally. The three highest priority findings appear first. The full action plan groups fixes by priority and frequency into three periods. Visitors can print a report or save a PDF in supported browsers. Email delivery uses plain text. Keyword matching is English-oriented. An intentional noindex, blocked bot or missing FAQ can be appropriate. Pages rendered only in a browser, non-UTF-8 text, bot challenges and redirects can limit results. Structured data checks parse JSON-LD syntax and look for types. They do not validate all schema properties. No Google index data, actual AI citations, analytics, or field performance data is retrieved.
 
-Reports stay in the browser until a visitor requests a copy. The delivery route verifies a short-lived signature and sends findings to Zoho. It omits arbitrary page titles, descriptions and raw directive values from the email. No automatic lead capture or mailing list enrollment. Review hosting and provider log retention separately.
+Audit results travel between the browser and the server during scanning. No audit database is used. The delivery route verifies a short-lived signature and sends findings to Zoho. It omits arbitrary page titles, descriptions and raw directive values from the email. No automatic lead capture or mailing list enrollment. Review hosting and provider log retention separately.
 
 ## Tests
 
