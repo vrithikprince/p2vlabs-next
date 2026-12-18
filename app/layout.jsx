@@ -9,6 +9,7 @@ import './solar.css'
 import './journal.css'
 import './refine.css'
 import './pip.css'
+import './mobile-lab.css'
 
 export const metadata = {
   /* metadataBase is the canonical host. Every relative URL in this

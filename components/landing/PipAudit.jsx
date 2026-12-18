@@ -27,6 +27,12 @@ function Pip({mood}) {
       <path d="M32 91C-49 163 173 81 126 59L111 59" stroke="#fffbed" strokeWidth="10" fill="none"/>
       <path d="M32 91C-49 163 173 81 126 59L111 59" strokeWidth="3" fill="none"/>
       <circle cx="117" cy="84" r="9" fill="#ceff35"/>
+      <g className="pip-hands" fill="#fffbed" strokeWidth="3">
+        {[22,88].map(x=><g key={x} transform={'translate('+x+' 112)'}>
+          <path d="M0 17C0 -3 31 -3 32 17C32 25 25 25 22 22C19 27 12 26 10 22C4 25 0 23 0 17Z"/>
+          <path d="M10 22V15M22 22V15"/>
+        </g>)}
+      </g>
     </g>
   </svg>
 }
@@ -149,7 +155,7 @@ function Report({result,reset}) {
     <div className="pip-actions"><button onClick={()=>printReport(report)}>Print / Save PDF</button><button onClick={()=>download(report)}>Download .txt ↓</button><button onClick={reset}>New audit</button><a href="/contact">Talk to P2V ↗</a></div>
   </>
 }
-export default function PipAudit() {
+export default function PipAudit({exploring=false,standalone=false}) {
   const dialog=useRef(null)
   const [mood,setMood]=useState(0)
   const [deep,setDeep]=useState(false)
@@ -169,8 +175,10 @@ export default function PipAudit() {
   const [error,setError]=useState('')
   const [result,setResult]=useState(null)
   useEffect(()=>{
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches) return
-    const id=setInterval(()=>setMood(n=>(n+1)%3),4800)
+    const motion=matchMedia('(prefers-reduced-motion: reduce)')
+    const id=setInterval(()=>{
+      if(!motion.matches&&!document.querySelector('main[data-still=true]'))setMood(n=>(n+1)%3)
+    },4800)
     return ()=>clearInterval(id)
   },[])
   async function run(e) {
@@ -199,9 +207,12 @@ export default function PipAudit() {
     } catch(err){setError(err.message)}
     finally {setBusy(false);setRetrying(false);dialog.current?.scrollTo(0,0)}
   }
-  return <>
+  const label=busy?'Checking…':progress?'Resume audit':result?'View report':null
+  return <div className={standalone?'pip-host pip-inline':'pip-host'}>
     <button className="pip-launch" aria-label="Open Pip’s website audit" aria-haspopup="dialog" onClick={()=>dialog.current.showModal()}>
-      <span key={mood}>{busy?'Checking…':progress?'Resume audit':result?'View report':prompts[mood]}</span><Pip mood={mood}/>
+      <span className="pip-prompt" key={mood}>{label||prompts[mood]}</span>
+      <strong className="pip-cta">{label||(exploring?'Free website audit':'Audit my website')} ↗</strong>
+      <Pip mood={mood}/>
     </button>
     <dialog ref={dialog} className="pip-panel" aria-labelledby="pip-title">
       <div className="pip-top"><Pip mood={busy?1:0}/> PIP INTELLIGENCE<button aria-label="Close audit" onClick={()=>dialog.current.close()}>×</button></div>
@@ -232,5 +243,5 @@ export default function PipAudit() {
       </>}
       </div>
     </dialog>
-  </>
+  </div>
 }

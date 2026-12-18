@@ -1,5 +1,5 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 
 import PipAudit from './PipAudit'
@@ -26,6 +26,18 @@ function bubbles(steam) {
 }
 export default function GrowthDesk(){
  const root=useRef(null)
+ const [exploring,setExploring]=useState(false)
+ useEffect(()=>{
+   const sync=()=>setExploring(location.hash==='#lab')
+   sync()
+   window.addEventListener('hashchange',sync)
+   return ()=>window.removeEventListener('hashchange',sync)
+ },[])
+ function switchMode(next){
+   history.replaceState(history.state,'',location.pathname+location.search+(next?'#lab':''))
+   setExploring(next)
+   requestAnimationFrame(()=>root.current.querySelector(next?'.lab-return':'.lab-enter')?.focus({preventScroll:true}))
+ }
  useEffect(()=>{
  const desk=root.current
  const $=id=>desk.querySelector(id)
@@ -71,6 +83,7 @@ function play(){
  const skip=$('#skip'), replay=$('#replay')
  skip.onclick=()=>{finish();try{sessionStorage.setItem('growth-intro','1')}catch{}}
  replay.onclick=play
+ window.addEventListener("pip:replay",play)
  document.addEventListener('keydown',escape)
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash && window.scrollY===0){
    try {
@@ -81,9 +94,14 @@ function play(){
      }
    } catch { play() }
  }
- return ()=>{document.removeEventListener('keydown',escape);finish();skip.onclick=replay.onclick=null}
+ return ()=>{window.removeEventListener("pip:replay",play);document.removeEventListener('keydown',escape);finish();skip.onclick=replay.onclick=null}
  },[])
- return <section className="desk" ref={root}>
+ return <section className="desk" data-exploring={exploring} ref={root}>
+ <div className="mobile-sky" aria-hidden="true">
+   <img src="/growth-lab/planet.svg" alt=""/>
+   <svg viewBox="0 0 400 140" preserveAspectRatio="none"><path d="M-10 155Q135 6 440 22" fill="none" stroke="currentColor" strokeDasharray="4 5"/></svg>
+   <img src="/growth-lab/jupiter.svg" alt=""/><img src="/growth-lab/uranus.svg" alt=""/>
+ </div>
  <PixelField/><SolarOrbit/>
  <div className="centre">
  <button id="mix" aria-label="Assemble a pixel flask" title="Mix the pixels"><svg id="logo" viewBox="-5 -32 519 141" role="img" aria-label="P2V Labs" fill="currentColor">
@@ -111,7 +129,7 @@ function play(){
 </g>
 <path id="s" d="M501 44H482C480 34 461 34 461 42C461 51 503 43 503 70C503 99 443 101 441 69H461C463 80 483 80 483 72C483 62 442 70 442 43C442 14 499 15 501 44Z"/>
 </svg></button>
- <h1>SEO, AEO &amp; Online Growth Agency</h1>
+ <h1 className="agency-line">SEO, AEO &amp; Online Growth Agency</h1>
  <p>Get found. Get <em>chosen.</em></p>
  </div>
  <div id="objects">{items.map(([asset,label,x,y,w,r,mx,my,path],i)=>
@@ -119,6 +137,18 @@ function play(){
  <img src={'/growth-lab/'+asset+'.svg'} alt="" width="514" height="514"/><span>{label} ↗</span></Link>)}</div>
  <nav aria-label="Explore"><Link href="/reel">Work</Link><Link href="/services">Services</Link><Link href="/about">About</Link><Link href="/blog">Insights</Link><Link href="/contact">Let’s talk ↗</Link></nav>
  <button id="skip">Skip intro →</button>
- <PipAudit/>
+ <div className="mobile-stage">
+   <div className="mobile-pitch">
+     <div className="pitch-kicker">SEO &nbsp; / &nbsp; AEO &nbsp; / &nbsp; ONLINE GROWTH</div>
+     <div className="pitch-title" role="heading" aria-level="1">Get found.<br/><span>Get chosen.<svg aria-hidden="true" viewBox="0 0 180 18"><path fill="currentColor" d="M1 15Q73 -8 167 5Q179 6 178 13Q177 16 173 14Q115 1 5 18Z"/></svg></span></div>
+     <p>We help brands show up on Google and in AI answers.</p>
+   </div>
+   <PipAudit exploring={exploring}/>
+   <button className="lab-enter" onClick={()=>switchMode(true)}>Explore the Lab <span>→</span></button>
+   <button className="lab-return" onClick={()=>switchMode(false)}>← Back home</button>
+   <nav className="mobile-links" aria-label="Main links">
+     <Link href="/services">Services</Link><Link href="/reel">Work</Link><Link href="/contact">Let’s talk ↗</Link>
+   </nav>
+ </div>
  </section>
 }

@@ -1,4 +1,4 @@
-import {Deck,Pages} from '../../components/layout/Deck'
+import PipAudit from '../../components/landing/PipAudit'
 import Link from 'next/link'
 import {SITE_URL,buildPageMetadata,breadcrumbsJsonLd} from '../../lib/seo'
 import {SERVICES} from '../../lib/services.mjs'
@@ -32,10 +32,35 @@ export default function ServicesPage() {
     <>
        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(itemList) }} />
- <Deck title="How we help." art="growth" kicker="Services" subtitle="Start with how people find you. Then give them a reason to choose you." labels={['Growth','Production']} action="Explore pricing" href="/packages">
- {[[4,5,3,6],[0,1,2]].map((group,i)=><div key={i} className="rows">{group.map((id,n)=>{
- const s=SERVICES[id]
- return <Link key={id} href={'/services/'+s.slug}><small>0{n+1}</small><div><h2>{s.name} ↗</h2><p>{['Brand films, demos and interviews','Product, food and campaign shoots','Reels, carousels and publishing plans','Fast sites built for search and enquiries','Help customers find you on Google','Make your expertise clear to AI search tools','Simplify repetitive work for your team'][id]}</p></div></Link>
- })}<Link className="under" href={i?'/production':'/agency-partners'}>{i?'Content production engine':'Agency partnerships'} ↗</Link></div>)}
- </Deck></>)
+      <section className="goals">
+        <div className="goals-title">
+          <h1>What’s your<br/><span>next goal?</span></h1>
+        </div>
+        <div className="goals-list">
+          {[
+            ['search','Rank on Google','SEO','/services/seo'],
+            ['computer','Show up in AI','Answer engine optimisation','/services/ai-search-visibility'],
+            ['camera','Create content','Production','/production']
+          ].map(([art,goal,category,url])=>
+            <Link className="goal" key={url} href={url}>
+              <img src={'/growth-lab/'+art+'.svg'} alt=""/>
+              <div><h2>{goal}</h2><small>{category}</small></div>
+              <span aria-hidden="true">→</span>
+            </Link>)}
+          <details className="goal-more">
+            <summary>More services</summary>
+            <div>{SERVICES.filter(s=>!['seo','ai-search-visibility'].includes(s.slug)).map(s=>
+              <Link key={s.slug} href={'/services/'+s.slug}>{s.name} ↗</Link>)}
+              <Link href="/agency-partners">Agency partnerships ↗</Link>
+              <Link href="/packages">Pricing ↗</Link>
+            </div>
+          </details>
+        </div>
+        <div className="goal-footer">
+          <PipAudit standalone/>
+          <nav aria-label="Next steps"><Link href="/reel">Our work</Link><Link href="/contact">Let’s talk ↗</Link></nav>
+        </div>
+      </section>
+    </>
+  )
 }

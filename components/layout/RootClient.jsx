@@ -6,6 +6,7 @@ const pages=[['/services','Services'],['/production','Production'],['/reel','Wor
 const extras=[['/vlog','Films'],['/search','Search'],['/about#faq','FAQ'],['mailto:hello@p2vlabs.in','Email'],['https://wa.me/917048824616','WhatsApp'],['https://clients.p2vlabs.in/login','Client login ↗'],['https://founders.p2vlabs.in/founders','Founders ↗']]
 export default function RootClient({children}){
  const path=usePathname(),home=path==='/'
+ const [still,setStill]=useState(false)
  const [mode,setMode]=useState('auto'),[night,setNight]=useState(false)
  useEffect(()=>{try{setMode(localStorage.getItem('p2v-mode')||'auto')}catch{}},[])
  useEffect(()=>{
@@ -24,7 +25,7 @@ export default function RootClient({children}){
  return <>
  <a href="#lab-content" className="lab-skip">Skip to content</a>
  <header className={'console '+(home?'on-desk':'')}>
- <Link className="signature" href="/"><img src="/growth-lab/mark.svg" width="31" height="38" alt=""/>{home?'Pixels to Visuals':'P2V Labs'}</Link>
+ <Link aria-label="P2V Labs home" className="signature" href="/"><img src="/growth-lab/mark.svg" width="31" height="38" alt=""/><span>{home?'Pixels to Visuals':'P2V Labs'}</span>{home&&<b className="phone-logo" aria-hidden="true">P<span>2</span>V La<img src="/growth-lab/mark.svg" alt=""/>s</b>}</Link>
  {!home&&<nav aria-label="Main">{links(pages)}</nav>}
  <div className="tools">
  <div className="light-switch">
@@ -33,8 +34,11 @@ export default function RootClient({children}){
  </button>
  <button title="Follow local time · Day from 6 am to 6 pm" aria-pressed={mode==='auto'} onClick={()=>choose('auto')}>Auto</button></div>
  <details key={path} onKeyDown={e=>{if(e.key==='Escape')e.currentTarget.open=false}} onBlur={e=>{if(!e.currentTarget.contains(e.relatedTarget))e.currentTarget.open=false}}>
- <summary aria-label="Site directory">☰</summary><nav aria-label="Directory">{links([...pages,...extras])}</nav></details>
+ <summary aria-label="Site directory">☰</summary><nav aria-label="Directory">{links([...pages,...extras])}
+ <button className="phone-tool" aria-pressed={mode==='auto'} onClick={()=>choose('auto')}>Auto theme</button>
+ {home&&<><button className="phone-tool" aria-pressed={still} onClick={()=>setStill(!still)}>{still?'Resume motion':'Pause motion'}</button>
+ <button className="phone-tool" onClick={e=>{e.currentTarget.closest('details').open=false;window.dispatchEvent(new Event('pip:replay'))}}>Replay intro</button></>}</nav></details>
  </div></header>
- <main id="lab-content" key={path} className={home?'lab-home':'lab-pages'} data-route={path.split('/')[1]}>{children}</main>
+ <main id="lab-content" data-still={still} key={path} className={home?'lab-home':'lab-pages'} data-route={path.split('/')[1]}>{children}</main>
  </>
 }
