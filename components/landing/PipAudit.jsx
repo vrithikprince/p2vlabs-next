@@ -155,7 +155,7 @@ function Report({result,reset}) {
     <div className="pip-actions"><button onClick={()=>printReport(report)}>Print / Save PDF</button><button onClick={()=>download(report)}>Download .txt ↓</button><button onClick={reset}>New audit</button><a href="/contact">Talk to P2V ↗</a></div>
   </>
 }
-export default function PipAudit({exploring=false,standalone=false}) {
+export default function PipAudit({standalone=false}) {
   const dialog=useRef(null)
   const [mood,setMood]=useState(0)
   const [deep,setDeep]=useState(false)
@@ -177,7 +177,7 @@ export default function PipAudit({exploring=false,standalone=false}) {
   useEffect(()=>{
     const motion=matchMedia('(prefers-reduced-motion: reduce)')
     const id=setInterval(()=>{
-      if(!motion.matches&&!document.querySelector('main[data-still=true]'))setMood(n=>(n+1)%3)
+      if(!motion.matches)setMood(n=>(n+1)%3)
     },4800)
     return ()=>clearInterval(id)
   },[])
@@ -211,7 +211,7 @@ export default function PipAudit({exploring=false,standalone=false}) {
   return <div className={standalone?'pip-host pip-inline':'pip-host'}>
     <button className="pip-launch" aria-label="Open Pip’s website audit" aria-haspopup="dialog" onClick={()=>dialog.current.showModal()}>
       <span className="pip-prompt" key={mood}>{label||prompts[mood]}</span>
-      <strong className="pip-cta">{label||(exploring?'Free website audit':'Audit my website')} ↗</strong>
+      {standalone&&<strong className="pip-cta">{label||"Audit my website"} &#8599;</strong>}
       <Pip mood={mood}/>
     </button>
     <dialog ref={dialog} className="pip-panel" aria-labelledby="pip-title">
