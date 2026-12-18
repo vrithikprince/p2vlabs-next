@@ -30,12 +30,7 @@ function Pip({mood}) {
     </g>
   </svg>
 }
-async function post(data) {
-  const res=await fetch('/api/audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(32000)})
-  const result=await res.json().catch(()=>null)
-  if (!res.ok || !result) throw Error(result?.error||'The audit service is unavailable. Please retry.')
-  return result
-}
+import {post} from '../../lib/audit/client.mjs'
 const note='Each category shows the percentage of checks passed in public HTML. The overall score averages those six percentages. GEO checks crawler access and entity markup. Performance checks source code only. Live rankings, AI citations and Core Web Vitals are not measured.'
 const storageKey='pip-audit-v2'
 function saveProgress(step) {
@@ -169,6 +164,8 @@ export default function PipAudit() {
     return ()=>{pause.current=true}
   },[])
   const [busy,setBusy]=useState(false)
+  const [retrying,setRetrying]=useState(false)
+  const [site,setSite]=useState('')
   const [error,setError]=useState('')
   const [result,setResult]=useState(null)
   useEffect(()=>{
@@ -186,7 +183,8 @@ export default function PipAudit() {
     try {
       let task=progress?{action:'continue',ticket:progress.ticket}:{action:'scan',deep,site:e.currentTarget.site.value.split(/[?#]/)[0]}
       do {
-        const step=await post(task)
+        const step=await post(task,()=>setRetrying(true))
+        setRetrying(false)
         if(step.report) {
           setResult(step)
           setProgress(null)
@@ -199,7 +197,7 @@ export default function PipAudit() {
         task={action:'continue',ticket:step.ticket}
       } while(!pause.current)
     } catch(err){setError(err.message)}
-    finally {setBusy(false);dialog.current?.scrollTo(0,0)}
+    finally {setBusy(false);setRetrying(false);dialog.current?.scrollTo(0,0)}
   }
   return <>
     <button className="pip-launch" aria-label="Open Pip’s website audit" aria-haspopup="dialog" onClick={()=>dialog.current.showModal()}>
@@ -218,11 +216,12 @@ export default function PipAudit() {
                 {mode?'Deep audit':'Instant audit'}<small>Up to {mode?100:10} pages</small></button>)}
             </div>
             <label htmlFor="pip-site">Your website</label>
-            <div><input id="pip-site" name="site" placeholder="example.com" required maxLength={500} autoCapitalize="none" inputMode="url"/><button>Run audit ↗</button></div>
+            <div><input id="pip-site" name="site" value={site} onChange={e=>setSite(e.target.value)} placeholder="example.com" required maxLength={500} autoCapitalize="none" inputMode="url"/><button>Run audit ↗</button></div>
           </form>
           <p className="pip-note">Public HTTPS pages only. We start at the homepage. No email required. Keep this tab open while scanning. Saved progress expires after 30 minutes.</p>
         </>}
         {(busy||progress)&&<>
+          {retrying&&<p role="status">Connection interrupted. Retrying this batch…</p>}
           <p role="status">{progress?progress.count+' pages checked · up to '+progress.limit:'Checking crawler rules and reading your first pages…'}</p>
           <progress value={progress?.count} max={progress?.limit||(deep?100:10)}/>
           <div className="pip-actions">{busy?<button onClick={e=>{pause.current=true;e.currentTarget.disabled=true;e.currentTarget.textContent='Pausing…'}}>Pause after batch</button>:<>

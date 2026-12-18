@@ -64,7 +64,7 @@ export async function POST(req) {
     const state=resume?restore(data.ticket,key):null
     if(resume && !state) return fail('This audit expired. Start a new audit.')
     if(state && !allowed('step:'+ip+':'+data.ticket.mac,3)) return fail('Please restart this audit.',429)
-    const step=await batch(data.site,state,data.deep===true)
+    const step=await batch(data.site,state,data.deep===true,undefined,Boolean(key))
     if(step.state && key) {
       return reply({ticket:checkpoint(step.state,key),count:step.state.pages.length,
         limit:step.state.limit,domain:new URL(step.state.root).hostname})

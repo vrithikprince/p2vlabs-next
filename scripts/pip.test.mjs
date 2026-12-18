@@ -75,6 +75,29 @@ test('samples commercial pages and flags buyer questions separately from scores'
 })
 
 import {batch} from '../lib/audit/crawl.mjs'
+import {post} from '../lib/audit/client.mjs'
+test('recovers a dropped mobile request with the same checkpoint',async()=>{
+  const attempts=[]
+  const result=await post({action:'continue',ticket:'saved'},null,async (_,opts)=>{
+    attempts.push(opts.body)
+    if(attempts.length===1) throw TypeError('Load failed')
+    return Response.json({report:{score:91}})
+  })
+  assert.equal(result.report.score,91)
+  assert.equal(attempts.length,2)
+  assert.equal(attempts[0],attempts[1])
+})
+test('never retries delivery or rejected scans',async()=>{
+  let calls=0
+  await assert.rejects(post({action:'send'},null,async()=>{calls++;throw TypeError('Load failed')}),/inbox/)
+  await assert.rejects(post({action:'scan'},null,async()=>{calls++;return Response.json({error:'Invalid site'},{status:400})}),/Invalid site/)
+  assert.equal(calls,2)
+})
+test('early progress requires a signing key, unsigned instant scans retain full coverage',async()=>{
+  const get=async u=>u.pathname.endsWith('txt')?response('',404):page(Array.from({length:12},(_,i)=>'<a href="/'+i+'">Link</a>').join(''))
+  assert.equal((await batch('example.com',null,false,get,true)).state.pages.length,4)
+  assert.equal((await batch('example.com',null,false,get,false)).report.pages.length,10)
+})
 import {checkpoint,restore} from '../lib/audit/delivery.mjs'
 
 test('deep audits resume to 100 distinct pages with bounded signed state',async()=>{
